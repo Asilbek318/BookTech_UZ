@@ -1,0 +1,106 @@
+<!-- templates/app/includes/pagination.html -->
+{% if page_obj.has_other_pages %}
+<nav class="pagination-wrapper">
+    <ul class="pagination">
+        {% if page_obj.has_previous %}
+        <li>
+            <a href="?page=1{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="page-link first">
+                <i class="fas fa-angle-double-left"></i>
+            </a>
+        </li>
+        <li>
+            <a href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="page-link prev">
+                <i class="fas fa-angle-left"></i>
+            </a>
+        </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+            <li>
+                <span class="page-link active">{{ num }}</span>
+            </li>
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <li>
+                <a href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="page-link">
+                    {{ num }}
+                </a>
+            </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li>
+            <a href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="page-link next">
+                <i class="fas fa-angle-right"></i>
+            </a>
+        </li>
+        <li>
+            <a href="?page={{ page_obj.paginator.num_pages }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}" class="page-link last">
+                <i class="fas fa-angle-double-right"></i>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+
+    <div class="pagination-info">
+        {{ page_obj.start_index }}-{{ page_obj.end_index }} / {{ page_obj.paginator.count }} ta
+    </div>
+</nav>
+
+<style>
+    .pagination-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 40px;
+        padding-top: 40px;
+        border-top: 1px solid var(--border);
+    }
+
+    .pagination {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        list-style: none;
+    }
+
+    .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        height: 40px;
+        padding: 0 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-secondary);
+        font-size: 14px;
+        transition: all 0.2s;
+    }
+
+    .page-link:hover {
+        background: var(--bg-light);
+        color: var(--text-primary);
+    }
+
+    .page-link.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+    }
+
+    .pagination-info {
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+        .pagination-wrapper {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endif %}

@@ -1,0 +1,58 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Manzil qo'shish - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header-simple"><h1>Yangi manzil qo'shish</h1></div>
+
+    <div class="form-card">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Nomi *</label>
+                <input type="text" name="title" class="form-control" required placeholder="Uy, Ofis, ...">
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label">Viloyat *</label>
+                    <select name="region" class="form-control" required>
+                        <option value="">Tanlang</option>
+                        {% for region in regions %}<option value="{{ region.id }}">{{ region.name }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tuman *</label>
+                    <input type="text" name="district" class="form-control" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Ko'cha, uy *</label>
+                <input type="text" name="street" class="form-control" required placeholder="Ko'cha nomi, uy raqami">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kvartira</label>
+                <input type="text" name="apartment" class="form-control" placeholder="Kvartira raqami">
+            </div>
+            <label class="checkbox-label">
+                <input type="checkbox" name="is_default"> Asosiy manzil sifatida belgilash
+            </label>
+            <div class="form-actions">
+                <a href="{% url 'app:address_list' %}" class="btn btn-outline">Bekor qilish</a>
+                <button type="submit" class="btn btn-primary">Saqlash</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header-simple { padding: 32px 0; }
+    .form-card { background: var(--bg-card); border-radius: var(--radius); padding: 32px; max-width: 600px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .checkbox-label { display: flex; align-items: center; gap: 10px; margin: 20px 0; cursor: pointer; }
+    .checkbox-label input { accent-color: var(--primary); }
+    .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); }
+</style>
+{% endblock %}

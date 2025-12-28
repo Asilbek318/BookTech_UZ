@@ -1,0 +1,64 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Biz haqimizda - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="about-hero">
+    <div class="container">
+        <h1>Biz haqimizda</h1>
+        <p>O'zbekistonning eng yirik kitob va texnologiya platformasi</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Bizning missiyamiz</h2>
+                <p>BookTech.uz 2020-yilda tashkil etilgan bo'lib, O'zbekiston bo'ylab kitoblar, texnologiya mahsulotlari va IT xizmatlarni yetkazib berish bilan shug'ullanadi.</p>
+                <p>Bizning maqsadimiz - har bir oila, har bir inson uchun sifatli kitoblar va zamonaviy texnologiyalarni osonlik bilan sotib olish imkoniyatini yaratish.</p>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-item"><span class="stat-number">50,000+</span><span class="stat-text">Mijozlar</span></div>
+                <div class="stat-item"><span class="stat-number">10,000+</span><span class="stat-text">Mahsulotlar</span></div>
+                <div class="stat-item"><span class="stat-number">14</span><span class="stat-text">Viloyatlar</span></div>
+                <div class="stat-item"><span class="stat-number">100+</span><span class="stat-text">IT Kurslar</span></div>
+            </div>
+        </div>
+
+        <div class="values-section">
+            <h2>Bizning qadriyatlarimiz</h2>
+            <div class="values-grid">
+                <div class="value-card"><i class="fas fa-heart"></i><h3>Mijozlarga g'amxo'rlik</h3><p>Har bir mijoz biz uchun muhim</p></div>
+                <div class="value-card"><i class="fas fa-star"></i><h3>Sifat</h3><p>Faqat eng yaxshi mahsulotlar</p></div>
+                <div class="value-card"><i class="fas fa-bolt"></i><h3>Tezkorlik</h3><p>Tez va ishonchli yetkazib berish</p></div>
+                <div class="value-card"><i class="fas fa-shield-alt"></i><h3>Ishonch</h3><p>Rasmiy kafolat va xavfsizlik</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-hero { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); padding: 80px 0; text-align: center; }
+    .about-hero h1 { font-size: 42px; margin-bottom: 16px; }
+    .about-hero p { font-size: 20px; opacity: 0.9; }
+    .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 80px; align-items: center; }
+    .about-text h2 { font-size: 28px; margin-bottom: 24px; }
+    .about-text p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 16px; }
+    .stats-section { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .stat-item { background: var(--bg-card); border-radius: var(--radius); padding: 32px; text-align: center; }
+    .stat-number { display: block; font-size: 42px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .stat-text { color: var(--text-secondary); }
+    .values-section h2 { text-align: center; font-size: 28px; margin-bottom: 40px; }
+    .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .value-card { background: var(--bg-card); border-radius: var(--radius); padding: 32px; text-align: center; }
+    .value-card i { font-size: 40px; color: var(--primary); margin-bottom: 20px; }
+    .value-card h3 { font-size: 18px; margin-bottom: 12px; }
+    .value-card p { font-size: 14px; color: var(--text-secondary); }
+    @media (max-width: 1024px) { .about-content, .values-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) { .values-grid, .stats-section { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}

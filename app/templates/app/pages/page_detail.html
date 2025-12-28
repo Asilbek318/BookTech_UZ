@@ -1,0 +1,25 @@
+{% extends 'app/base.html' %}
+
+{% block title %}{{ page.title }} - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="page-header"><div class="container"><h1>{{ page.title }}</h1></div></div>
+
+<section class="section">
+    <div class="container">
+        <div class="page-content">{{ page.content|safe }}</div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header { background: var(--bg-card); padding: 40px 0; text-align: center; border-bottom: 1px solid var(--border); }
+    .page-header h1 { font-size: 32px; }
+    .page-content { max-width: 800px; margin: 0 auto; background: var(--bg-card); border-radius: var(--radius); padding: 40px; line-height: 1.8; }
+    .page-content h2 { font-size: 24px; margin: 32px 0 16px; }
+    .page-content p { margin-bottom: 16px; color: var(--text-secondary); }
+    .page-content ul, .page-content ol { margin: 16px 0; padding-left: 24px; }
+    .page-content li { margin-bottom: 8px; }
+</style>
+{% endblock %}

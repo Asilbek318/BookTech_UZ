@@ -1,0 +1,141 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Buyurtma #{{ order.order_number }} - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="{% url 'app:home' %}">Bosh sahifa</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="{% url 'app:order_list' %}">Buyurtmalarim</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>#{{ order.order_number }}</span>
+        </nav>
+        <div class="order-title">
+            <h1>Buyurtma #{{ order.order_number }}</h1>
+            <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="order-layout">
+            <div class="order-main">
+                <div class="order-section">
+                    <h3>Mahsulotlar</h3>
+                    <div class="order-items">
+                        {% for item in items %}
+                        <div class="order-item">
+                            <div class="item-image">
+                                {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="">{% endif %}
+                            </div>
+                            <div class="item-info">
+                                <h4>{{ item.product_name }}</h4>
+                                <span class="sku">SKU: {{ item.product_sku }}</span>
+                            </div>
+                            <div class="item-qty">{{ item.quantity }} dona</div>
+                            <div class="item-price">{{ item.unit_price|floatformat:0 }} so'm</div>
+                            <div class="item-total">{{ item.total_price|floatformat:0 }} so'm</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="order-section">
+                    <h3>Holat tarixi</h3>
+                    <div class="timeline">
+                        <div class="timeline-item done">
+                            <div class="timeline-icon"><i class="fas fa-check"></i></div>
+                            <div class="timeline-content">
+                                <strong>Buyurtma qabul qilindi</strong>
+                                <span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item {% if order.status in 'confirmed,processing,shipped,delivered' %}done{% endif %}">
+                            <div class="timeline-icon"><i class="fas fa-clipboard-check"></i></div>
+                            <div class="timeline-content">
+                                <strong>Tasdiqlandi</strong>
+                                <span>Kutilmoqda</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item {% if order.status in 'shipped,delivered' %}done{% endif %}">
+                            <div class="timeline-icon"><i class="fas fa-truck"></i></div>
+                            <div class="timeline-content">
+                                <strong>Jo'natildi</strong>
+                                <span>Kutilmoqda</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item {% if order.status == 'delivered' %}done{% endif %}">
+                            <div class="timeline-icon"><i class="fas fa-box-open"></i></div>
+                            <div class="timeline-content">
+                                <strong>Yetkazildi</strong>
+                                <span>Kutilmoqda</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-sidebar">
+                <div class="sidebar-card">
+                    <h4>Buyurtma xulosasi</h4>
+                    <div class="summary-row"><span>Mahsulotlar</span><span>{{ order.subtotal|floatformat:0 }} so'm</span></div>
+                    <div class="summary-row"><span>Yetkazib berish</span><span>Bepul</span></div>
+                    <div class="summary-total"><span>Jami</span><span>{{ order.total|floatformat:0 }} so'm</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h4>Yetkazib berish</h4>
+                    <p><strong>{{ order.customer_name }}</strong><br>{{ order.customer_phone }}<br>{{ order.shipping_address }}</p>
+                </div>
+
+                <a href="{% url 'app:order_list' %}" class="btn btn-outline btn-block"><i class="fas fa-arrow-left"></i> Orqaga</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header { background: var(--bg-card); padding: 32px 0; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .breadcrumb i { font-size: 10px; }
+    .order-title { display: flex; align-items: center; gap: 16px; }
+    .order-title h1 { font-size: 28px; }
+    .status-badge { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+    .status-pending { background: rgba(245,158,11,0.2); color: var(--warning); }
+    .status-delivered { background: rgba(16,185,129,0.2); color: var(--success); }
+
+    .order-layout { display: grid; grid-template-columns: 1fr 350px; gap: 32px; align-items: start; }
+    .order-section { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    .order-section h3 { font-size: 18px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+    .order-items { display: flex; flex-direction: column; gap: 16px; }
+    .order-item { display: grid; grid-template-columns: 60px 1fr auto auto auto; gap: 16px; align-items: center; padding: 16px; background: var(--bg-dark); border-radius: 8px; }
+    .item-image { width: 60px; height: 60px; border-radius: 8px; overflow: hidden; }
+    .item-image img { width: 100%; height: 100%; object-fit: cover; }
+    .item-info h4 { font-size: 14px; margin-bottom: 4px; }
+    .item-info .sku { font-size: 12px; color: var(--text-muted); }
+    .item-total { font-weight: 600; color: var(--primary); }
+
+    .timeline { position: relative; padding-left: 30px; }
+    .timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; padding-bottom: 24px; }
+    .timeline-icon { position: absolute; left: -30px; width: 26px; height: 26px; background: var(--bg-card); border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--text-muted); }
+    .timeline-item.done .timeline-icon { background: var(--success); border-color: var(--success); color: white; }
+    .timeline-content strong { display: block; }
+    .timeline-content span { font-size: 13px; color: var(--text-muted); }
+
+    .sidebar-card { background: var(--bg-card); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+    .sidebar-card h4 { font-size: 15px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: var(--text-secondary); }
+    .summary-total { display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); font-size: 18px; font-weight: 700; }
+    .summary-total span:last-child { color: var(--primary); }
+
+    @media (max-width: 1024px) { .order-layout { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}

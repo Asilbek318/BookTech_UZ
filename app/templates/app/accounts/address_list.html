@@ -1,0 +1,51 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Manzillar - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header-simple">
+        <h1>Manzillarim</h1>
+        <a href="{% url 'app:address_add' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Yangi manzil</a>
+    </div>
+
+    {% if addresses %}
+    <div class="addresses-grid">
+        {% for addr in addresses %}
+        <div class="address-card {% if addr.is_default %}default{% endif %}">
+            {% if addr.is_default %}<span class="default-badge">Asosiy</span>{% endif %}
+            <h4>{{ addr.title }}</h4>
+            <p>{{ addr.region }}, {{ addr.district }}</p>
+            <p>{{ addr.street }}{% if addr.apartment %}, {{ addr.apartment }}{% endif %}</p>
+            <div class="address-actions">
+                <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-outline btn-sm text-danger"><i class="fas fa-trash"></i></button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>Manzillar yo'q</h3>
+        <a href="{% url 'app:address_add' %}" class="btn btn-primary">Manzil qo'shish</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header-simple { display: flex; justify-content: space-between; align-items: center; padding: 32px 0; margin-bottom: 32px; }
+    .addresses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .address-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; position: relative; }
+    .address-card.default { border-color: var(--primary); }
+    .default-badge { position: absolute; top: 12px; right: 12px; background: var(--primary); color: white; padding: 4px 10px; border-radius: 12px; font-size: 11px; }
+    .address-card h4 { margin-bottom: 12px; }
+    .address-card p { font-size: 14px; color: var(--text-secondary); margin-bottom: 4px; }
+    .address-actions { display: flex; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .empty-state { text-align: center; padding: 80px; }
+    .empty-state i { font-size: 64px; color: var(--text-muted); margin-bottom: 20px; }
+    @media (max-width: 768px) { .addresses-grid { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}

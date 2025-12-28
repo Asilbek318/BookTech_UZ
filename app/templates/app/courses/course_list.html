@@ -1,0 +1,110 @@
+{% extends 'app/base.html' %}
+
+{% block title %}IT Kurslar - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>🎓 IT Kurslar</h1>
+        <p>Zamonaviy texnologiyalarni o'rganing</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <!-- Filters -->
+        <div class="courses-filters">
+            <div class="filter-tabs">
+                <a href="{% url 'app:course_list' %}" class="tab {% if not request.GET.category %}active{% endif %}">Barchasi</a>
+                {% for cat in categories %}
+                <a href="?category={{ cat.slug }}" class="tab {% if request.GET.category == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+                {% endfor %}
+            </div>
+            <div class="level-filter">
+                <select onchange="location.href='?level='+this.value" class="form-control">
+                    <option value="">Barcha darajalar</option>
+                    <option value="beginner" {% if request.GET.level == 'beginner' %}selected{% endif %}>Boshlang'ich</option>
+                    <option value="intermediate" {% if request.GET.level == 'intermediate' %}selected{% endif %}>O'rta</option>
+                    <option value="advanced" {% if request.GET.level == 'advanced' %}selected{% endif %}>Yuqori</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Courses Grid -->
+        {% if courses %}
+        <div class="grid grid-3">
+            {% for course in courses %}
+            <div class="course-card">
+                <a href="{% url 'app:course_detail' slug=course.slug %}" class="course-image">
+                    {% if course.thumbnail %}
+                    <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                    {% else %}
+                    <div class="no-image"><i class="fas fa-graduation-cap"></i></div>
+                    {% endif %}
+                    <span class="level-badge level-{{ course.level }}">{{ course.get_level_display }}</span>
+                </a>
+                <div class="course-info">
+                    {% if course.category %}<span class="course-category">{{ course.category.name }}</span>{% endif %}
+                    <h3><a href="{% url 'app:course_detail' slug=course.slug %}">{{ course.title }}</a></h3>
+                    <p class="course-desc">{{ course.short_description|truncatechars:80 }}</p>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> {{ course.duration }}</span>
+                        <span><i class="fas fa-play-circle"></i> {{ course.lessons_count }} dars</span>
+                        <span><i class="fas fa-users"></i> {{ course.students_count }}</span>
+                    </div>
+                    <div class="course-footer">
+                        <div class="course-price">
+                            {% if course.is_free %}<span class="free">Bepul</span>{% else %}{{ course.price|floatformat:0 }} so'm{% endif %}
+                        </div>
+                        <a href="{% url 'app:course_detail' slug=course.slug %}" class="btn btn-primary btn-sm">Batafsil</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Kurslar topilmadi</h3>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header { background: linear-gradient(135deg, #8b5cf6, #6366f1); padding: 60px 0; text-align: center; }
+    .page-header h1 { font-size: 36px; margin-bottom: 12px; }
+    .page-header p { font-size: 18px; opacity: 0.9; }
+
+    .courses-filters { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { padding: 10px 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; font-size: 14px; transition: all 0.2s; }
+    .tab:hover, .tab.active { background: var(--primary); border-color: var(--primary); }
+    .level-filter .form-control { width: 180px; }
+
+    .course-card { background: var(--bg-card); border-radius: var(--radius); overflow: hidden; transition: transform 0.3s; }
+    .course-card:hover { transform: translateY(-4px); }
+    .course-image { display: block; position: relative; aspect-ratio: 16/9; background: var(--bg-dark); }
+    .course-image img { width: 100%; height: 100%; object-fit: cover; }
+    .course-image .no-image { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 48px; color: var(--text-muted); }
+    .level-badge { position: absolute; top: 12px; left: 12px; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+    .level-beginner { background: var(--success); }
+    .level-intermediate { background: var(--warning); color: black; }
+    .level-advanced { background: var(--danger); }
+
+    .course-info { padding: 20px; }
+    .course-category { font-size: 12px; color: var(--primary); }
+    .course-info h3 { font-size: 16px; margin: 8px 0 12px; }
+    .course-info h3 a { color: var(--text-primary); }
+    .course-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; }
+    .course-meta { display: flex; gap: 16px; font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .course-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
+    .course-price { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .course-price .free { color: var(--success); }
+
+    .empty-state { text-align: center; padding: 80px; }
+    .empty-state i { font-size: 64px; color: var(--text-muted); margin-bottom: 20px; }
+</style>
+{% endblock %}

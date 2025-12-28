@@ -1,0 +1,338 @@
+<!-- templates/app/includes/footer.html -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Brand -->
+            <div class="footer-brand">
+                <a href="{% url 'app:home' %}" class="logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">Book<span>Tech</span></span>
+                </a>
+                <p>O'zbekistonning eng yirik kitob va texnologiya mahsulotlari onlayn do'koni. IT kurslar va xizmatlar.</p>
+
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h4>Tezkor havolalar</h4>
+                <ul>
+                    <li><a href="{% url 'app:product_list' %}">Mahsulotlar</a></li>
+                    <li><a href="{% url 'app:course_list' %}">IT Kurslar</a></li>
+                    <li><a href="{% url 'app:service_list' %}">Xizmatlar</a></li>
+                    <li><a href="{% url 'app:about' %}">Biz haqimizda</a></li>
+                    <li><a href="{% url 'app:contact' %}">Aloqa</a></li>
+                </ul>
+            </div>
+
+            <!-- Categories -->
+            <div class="footer-links">
+                <h4>Kategoriyalar</h4>
+                <ul>
+                    <li><a href="{% url 'app:product_list' %}?category=books">Kitoblar</a></li>
+                    <li><a href="{% url 'app:product_list' %}?category=tech">Texnika</a></li>
+                    <li><a href="{% url 'app:product_list' %}?category=phones">Telefonlar</a></li>
+                    <li><a href="{% url 'app:product_list' %}?category=accessories">Aksessuarlar</a></li>
+                </ul>
+            </div>
+
+            <!-- Help -->
+            <div class="footer-links">
+                <h4>Yordam</h4>
+                <ul>
+                    <li><a href="{% url 'app:faq' %}">Ko'p so'raladigan savollar</a></li>
+                    <li><a href="{% url 'app:page_detail' slug='delivery' %}">Yetkazib berish</a></li>
+                    <li><a href="{% url 'app:page_detail' slug='payment' %}">To'lov usullari</a></li>
+                    <li><a href="{% url 'app:page_detail' slug='return' %}">Qaytarish</a></li>
+                    <li><a href="{% url 'app:page_detail' slug='privacy' %}">Maxfiylik siyosati</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="footer-contact">
+                <h4>Bog'lanish</h4>
+                <ul>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+998901234567">+998 90 123 45 67</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:info@booktech.uz">booktechuz@gmail.com</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Farg'ona shahri,Tojmahal ro'parasi</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Dush-Shan: 9:00 - 21:00</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} BookTech.uz. Barcha huquqlar himoyalangan.</p>
+           <div class="payment-methods">
+    <img src="https://cdn.payme.uz/logo/payme_color.svg" alt="Payme">
+    <img src="https://click.uz/click/images/logo.svg" alt="Click">
+</div>
+        </div>
+    </div>
+</footer>
+
+<style>
+
+    .footer {
+    background: var(--bg-card);
+    border-top: none;
+    padding: 30px 0 0;
+    margin-top: 0;
+}
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr repeat(4, 1fr);
+        gap: 40px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 12px;
+    }
+
+    .social-links a {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-secondary);
+        font-size: 18px;
+        transition: all 0.2s;
+    }
+
+    .social-links a:hover {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .footer-links ul,
+    .footer-contact ul {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 12px;
+    }
+
+    .footer-links a {
+        color: var(--text-secondary);
+        font-size: 14px;
+        transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+        color: var(--primary);
+    }
+
+    .footer-contact li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+
+    .footer-contact i {
+        width: 20px;
+        color: var(--primary);
+    }
+
+    .footer-contact a {
+        color: var(--text-secondary);
+        transition: color 0.2s;
+    }
+
+    .footer-contact a:hover {
+        color: var(--primary);
+    }
+
+    /* Newsletter */
+    .footer-newsletter {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 40px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .newsletter-content h4 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .newsletter-content p {
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+
+    .newsletter-form {
+        display: flex;
+        gap: 12px;
+    }
+
+    .newsletter-form input {
+        padding: 14px 20px;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-primary);
+        font-size: 14px;
+        width: 300px;
+    }
+
+    .newsletter-form input:focus {
+        outline: none;
+        border-color: var(--primary);
+    }
+
+    /* Bottom */
+    .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 0;
+    }
+
+    .footer-bottom p {
+        color: var(--text-muted);
+        font-size: 14px;
+    }
+
+    .payment-methods {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .payment-methods img {
+        height: 24px;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+    }
+
+    .payment-methods img:hover {
+        opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+        .footer-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .footer-brand {
+            grid-column: span 3;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .footer-brand {
+            grid-column: span 2;
+        }
+
+        .footer-newsletter {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+        }
+
+        .footer-bottom {
+            flex-direction: column;
+            gap: 16px;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .footer-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .footer-brand {
+            grid-column: span 1;
+        }
+    }
+</style>
+
+<script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+
+        const response = await fetch('{% url "app:newsletter_subscribe" %}', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrftoken,
+            },
+            body: formData
+        });
+
+        const data = await response.json();
+        showNotification(data.message, data.success ? 'success' : 'error');
+
+        if (data.success) {
+            e.target.reset();
+        }
+    });
+</script>

@@ -1,0 +1,127 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Ro'yxatdan o'tish - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="{% url 'app:home' %}" class="logo">📚 Book<span>Tech</span></a>
+                <h1>Ro'yxatdan o'tish</h1>
+                <p>Yangi hisob yarating va xarid qilishni boshlang</p>
+            </div>
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Ism</label>
+                        <input type="text" name="first_name" class="form-control" placeholder="Ism">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Familiya</label>
+                        <input type="text" name="last_name" class="form-control" placeholder="Familiya">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Username *</label>
+                    <div class="input-icon">
+                        <i class="fas fa-at"></i>
+                        <input type="text" name="username" class="form-control" required placeholder="username">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Telefon raqam *</label>
+                    <div class="input-icon">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" name="phone" class="form-control" required placeholder="+998 90 123 45 67">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="input-icon">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" class="form-control" placeholder="email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Parol *</label>
+                        <input type="password" name="password" class="form-control" required placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Parol (qayta) *</label>
+                        <input type="password" name="password2" class="form-control" required placeholder="••••••••">
+                    </div>
+                </div>
+
+                <label class="terms-check">
+                    <input type="checkbox" required>
+                    <span><a href="#">Foydalanish shartlari</a> va <a href="#">Maxfiylik siyosati</a>ga roziman</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block">
+                    Ro'yxatdan o'tish <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Hisobingiz bormi? <a href="{% url 'app:login' %}">Kirish</a></p>
+            </div>
+        </div>
+
+        <div class="auth-image">
+            <div class="auth-image-content">
+                <h2>BookTech oilasiga qo'shiling!</h2>
+                <p>Ro'yxatdan o'ting va maxsus imkoniyatlardan foydalaning</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-gift"></i> Yangi a'zolar uchun chegirmalar</li>
+                    <li><i class="fas fa-heart"></i> Sevimlilar ro'yxati</li>
+                    <li><i class="fas fa-history"></i> Buyurtmalar tarixi</li>
+                    <li><i class="fas fa-bell"></i> Maxsus takliflar</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+    .auth-container { display: grid; grid-template-columns: 1fr 1fr; max-width: 1000px; width: 100%; background: var(--bg-card); border-radius: var(--radius); overflow: hidden; }
+    .auth-card { padding: 40px; }
+    .auth-header { text-align: center; margin-bottom: 24px; }
+    .auth-header .logo { font-size: 28px; font-weight: 700; display: inline-block; margin-bottom: 20px; }
+    .auth-header .logo span { color: var(--primary); }
+    .auth-header h1 { font-size: 24px; margin-bottom: 8px; }
+    .auth-header p { color: var(--text-secondary); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .input-icon { position: relative; }
+    .input-icon i { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .input-icon .form-control { padding-left: 48px; }
+
+    .terms-check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 24px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+    .terms-check input { margin-top: 3px; accent-color: var(--primary); }
+    .terms-check a { color: var(--primary); }
+
+    .auth-footer { text-align: center; margin-top: 24px; font-size: 14px; color: var(--text-secondary); }
+    .auth-footer a { color: var(--primary); font-weight: 500; }
+
+    .auth-image { background: linear-gradient(135deg, var(--secondary), #c2410c); display: flex; align-items: center; justify-content: center; padding: 48px; }
+    .auth-image-content { color: white; }
+    .auth-image-content h2 { font-size: 28px; margin-bottom: 16px; }
+    .auth-image-content p { opacity: 0.9; margin-bottom: 32px; }
+    .features-list { list-style: none; }
+    .features-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .features-list i { width: 24px; height: 24px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+    @media (max-width: 768px) { .auth-container { grid-template-columns: 1fr; } .auth-image { display: none; } .form-row { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}

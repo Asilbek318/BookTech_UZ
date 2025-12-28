@@ -1,0 +1,27 @@
+{% extends 'app/base.html' %}
+
+{% block title %}404 - Sahifa topilmadi{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div class="error-content">
+        <div class="error-code">404</div>
+        <h1>Sahifa topilmadi</h1>
+        <p>Kechirasiz, siz qidirayotgan sahifa mavjud emas yoki ko'chirilgan</p>
+        <div class="error-actions">
+            <a href="{% url 'app:home' %}" class="btn btn-primary"><i class="fas fa-home"></i> Bosh sahifaga</a>
+            <a href="{% url 'app:product_list' %}" class="btn btn-outline">Mahsulotlar</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-page { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+    .error-code { font-size: 150px; font-weight: 700; color: var(--primary); line-height: 1; margin-bottom: 20px; }
+    .error-content h1 { font-size: 32px; margin-bottom: 16px; }
+    .error-content p { color: var(--text-secondary); margin-bottom: 32px; max-width: 400px; }
+    .error-actions { display: flex; gap: 16px; justify-content: center; }
+</style>
+{% endblock %}

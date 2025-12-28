@@ -1,0 +1,1336 @@
+{% extends 'app/base.html' %}
+
+{% block title %}BookTech.uz - Kitoblar va Texnologiya{% endblock %}
+
+{% block content %}
+<!-- Hero Slider -->
+<section class="hero-section">
+    <div class="swiper hero-slider">
+        <div class="swiper-wrapper">
+            {% for banner in banners %}
+            <div class="swiper-slide">
+                <div class="hero-slide" style="background-image: url('{{ banner.image.url }}');">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1>{{ banner.title }}</h1>
+                            <p>{{ banner.subtitle }}</p>
+                            {% if banner.link %}
+                            <a href="{{ banner.link }}" class="btn btn-primary btn-lg">
+                                {{ banner.button_text|default:"Batafsil" }}
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="swiper-slide">
+                <div class="hero-slide hero-default">
+                    <!-- Tech Grid Background -->
+                    <div class="tech-grid"></div>
+                    <!-- Floating Particles -->
+                    <div class="particles" id="particles"></div>
+
+                    <div class="container hero-container">
+                        <div class="hero-content">
+                            <h1>BookTech.uz ga <span class="gradient-text">Xush Kelibsiz!</span></h1>
+                            <p>Kitoblar, texnologiya va IT kurslarning eng yaxshi tanlovini bizda toping</p>
+                            <a href="{% url 'app:product_list' %}" class="btn btn-primary btn-lg">
+                                Xarid qilish
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Robot Slider -->
+                        <div class="robot-slider">
+                            <!-- Robot 1 - Kitob o'qiyotgan robot -->
+                            <div class="robot-container active" data-robot="1">
+                                <div class="robot-body">
+                                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4"/>
+                                                <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                                            </radialGradient>
+                                            <linearGradient id="bodyGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#4a6fa5"/>
+                                                <stop offset="50%" stop-color="#3a5a8a"/>
+                                                <stop offset="100%" stop-color="#2d4a6f"/>
+                                            </linearGradient>
+                                            <linearGradient id="bookGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#f59e0b"/>
+                                                <stop offset="100%" stop-color="#d97706"/>
+                                            </linearGradient>
+                                        </defs>
+
+                                        <circle cx="200" cy="200" r="180" fill="url(#glow1)"/>
+
+                                        <!-- Robot Body -->
+                                        <rect x="140" y="150" width="120" height="130" rx="20" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+
+                                        <!-- Chest Light -->
+                                        <circle cx="200" cy="200" r="15" fill="#1e3a5f" stroke="#5b8def" stroke-width="2"/>
+                                        <circle cx="200" cy="200" r="8" fill="#3b82f6">
+                                            <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+                                        </circle>
+
+                                        <!-- Robot Head -->
+                                        <rect x="130" y="65" width="140" height="90" rx="25" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+
+                                        <!-- Antenna -->
+                                        <line x1="200" y1="65" x2="200" y2="40" stroke="#5b8def" stroke-width="3"/>
+                                        <circle cx="200" cy="35" r="8" fill="#3b82f6">
+                                            <animate attributeName="fill" values="#3b82f6;#60a5fa;#3b82f6" dur="1s" repeatCount="indefinite"/>
+                                        </circle>
+
+                                        <!-- Eyes -->
+                                        <g class="robot-eyes">
+                                            <ellipse cx="165" cy="105" rx="20" ry="18" fill="#1e293b" stroke="#5b8def" stroke-width="2"/>
+                                            <ellipse cx="165" cy="108" rx="10" ry="8" fill="#3b82f6">
+                                                <animate attributeName="fill" values="#3b82f6;#93c5fd;#3b82f6" dur="3s" repeatCount="indefinite"/>
+                                            </ellipse>
+                                            <ellipse cx="235" cy="105" rx="20" ry="18" fill="#1e293b" stroke="#5b8def" stroke-width="2"/>
+                                            <ellipse cx="235" cy="108" rx="10" ry="8" fill="#3b82f6">
+                                                <animate attributeName="fill" values="#3b82f6;#93c5fd;#3b82f6" dur="3s" repeatCount="indefinite"/>
+                                            </ellipse>
+                                        </g>
+
+                                        <!-- Happy Smile -->
+                                        <path d="M170 135 Q200 155 230 135" stroke="#5b8def" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                                        <!-- Arms -->
+                                        <rect x="85" y="175" width="55" height="22" rx="11" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+                                        <rect x="260" y="175" width="55" height="22" rx="11" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+
+                                        <!-- Hands -->
+                                        <circle cx="85" cy="186" r="12" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+                                        <circle cx="315" cy="186" r="12" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+
+                                        <!-- Book -->
+                                        <g class="book-element">
+                                            <rect x="95" y="200" width="210" height="140" rx="8" fill="url(#bookGrad1)" stroke="#b45309" stroke-width="3"/>
+                                            <line x1="200" y1="200" x2="200" y2="340" stroke="#92400e" stroke-width="4"/>
+
+                                            <!-- Left page lines -->
+                                            <rect x="110" y="220" width="75" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="110" y="238" width="65" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="110" y="256" width="70" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="110" y="274" width="55" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="110" y="292" width="68" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+
+                                            <!-- Right page lines -->
+                                            <rect x="215" y="220" width="75" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="215" y="238" width="60" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="215" y="256" width="70" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="215" y="274" width="50" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+                                            <rect x="215" y="292" width="65" height="6" rx="3" fill="#fef3c7" opacity="0.9"/>
+
+                                            <!-- Magical sparkles -->
+                                            <circle cx="130" cy="315" r="4" fill="#fef3c7">
+                                                <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/>
+                                                <animate attributeName="r" values="2;5;2" dur="1.5s" repeatCount="indefinite"/>
+                                            </circle>
+                                            <circle cx="270" cy="310" r="4" fill="#fef3c7">
+                                                <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+                                                <animate attributeName="r" values="2;5;2" dur="1.5s" repeatCount="indefinite" begin="0.5s"/>
+                                            </circle>
+                                            <circle cx="200" cy="325" r="3" fill="#fef3c7">
+                                                <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" begin="1s"/>
+                                                <animate attributeName="r" values="1;4;1" dur="1.5s" repeatCount="indefinite" begin="1s"/>
+                                            </circle>
+                                        </g>
+
+                                        <!-- Legs -->
+                                        <rect x="155" y="280" width="28" height="55" rx="10" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+                                        <rect x="217" y="280" width="28" height="55" rx="10" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+
+                                        <!-- Feet -->
+                                        <ellipse cx="169" cy="340" rx="22" ry="12" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+                                        <ellipse cx="231" cy="340" rx="22" ry="12" fill="url(#bodyGrad1)" stroke="#5b8def" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Robot 2 - Laptop bilan o'qiyotgan robot -->
+                            <div class="robot-container" data-robot="2">
+                                <div class="robot-body">
+                                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.4"/>
+                                                <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+                                            </radialGradient>
+                                            <linearGradient id="bodyGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#6d5f9a"/>
+                                                <stop offset="50%" stop-color="#5a4f85"/>
+                                                <stop offset="100%" stop-color="#453d6a"/>
+                                            </linearGradient>
+                                            <linearGradient id="screenGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="#1e293b"/>
+                                                <stop offset="100%" stop-color="#0f172a"/>
+                                            </linearGradient>
+                                        </defs>
+
+                                        <circle cx="200" cy="200" r="180" fill="url(#glow2)"/>
+
+                                        <!-- Desk -->
+                                        <rect x="60" y="290" width="280" height="18" rx="6" fill="#4b5563" stroke="#6b7280" stroke-width="2"/>
+                                        <rect x="80" y="308" width="25" height="55" rx="4" fill="#374151"/>
+                                        <rect x="295" y="308" width="25" height="55" rx="4" fill="#374151"/>
+
+                                        <!-- Robot Body (sitting) -->
+                                        <rect x="150" y="170" width="100" height="110" rx="18" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+
+                                        <!-- Chest details -->
+                                        <rect x="170" y="200" width="60" height="8" rx="4" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+                                        <rect x="175" y="220" width="50" height="8" rx="4" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+
+                                        <!-- Robot Head -->
+                                        <rect x="140" y="75" width="120" height="90" rx="22" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+
+                                        <!-- Antenna with signal -->
+                                        <line x1="200" y1="75" x2="200" y2="50" stroke="#a78bfa" stroke-width="3"/>
+                                        <circle cx="200" cy="42" r="10" fill="#8b5cf6">
+                                            <animate attributeName="r" values="8;12;8" dur="1.5s" repeatCount="indefinite"/>
+                                            <animate attributeName="opacity" values="1;0.6;1" dur="1.5s" repeatCount="indefinite"/>
+                                        </circle>
+                                        <!-- Signal waves -->
+                                        <circle cx="200" cy="42" r="18" fill="none" stroke="#a78bfa" stroke-width="2" opacity="0.5">
+                                            <animate attributeName="r" values="15;25;15" dur="2s" repeatCount="indefinite"/>
+                                            <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
+                                        </circle>
+
+                                        <!-- Eyes looking at screen -->
+                                        <g class="robot-eyes">
+                                            <ellipse cx="170" cy="115" rx="18" ry="16" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+                                            <ellipse cx="173" cy="118" rx="9" ry="7" fill="#8b5cf6">
+                                                <animate attributeName="fill" values="#8b5cf6;#c4b5fd;#8b5cf6" dur="2.5s" repeatCount="indefinite"/>
+                                            </ellipse>
+                                            <ellipse cx="230" cy="115" rx="18" ry="16" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+                                            <ellipse cx="233" cy="118" rx="9" ry="7" fill="#8b5cf6">
+                                                <animate attributeName="fill" values="#8b5cf6;#c4b5fd;#8b5cf6" dur="2.5s" repeatCount="indefinite"/>
+                                            </ellipse>
+                                        </g>
+
+                                        <!-- Focused expression -->
+                                        <line x1="175" y1="148" x2="225" y2="148" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/>
+
+                                        <!-- Arms on desk -->
+                                        <rect x="100" y="235" width="50" height="20" rx="10" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+                                        <rect x="250" y="235" width="50" height="20" rx="10" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+
+                                        <!-- Hands -->
+                                        <circle cx="100" cy="245" r="10" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+                                        <circle cx="300" cy="245" r="10" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+
+                                        <!-- Laptop -->
+                                        <g class="book-element">
+                                            <!-- Laptop screen -->
+                                            <rect x="115" y="180" width="170" height="95" rx="8" fill="#374151" stroke="#6b7280" stroke-width="2"/>
+                                            <rect x="125" y="190" width="150" height="75" rx="4" fill="url(#screenGrad)"/>
+
+                                            <!-- Code lines on screen -->
+                                            <rect x="135" y="200" width="60" height="5" rx="2" fill="#10b981"/>
+                                            <rect x="135" y="212" width="90" height="5" rx="2" fill="#3b82f6"/>
+                                            <rect x="145" y="224" width="70" height="5" rx="2" fill="#f59e0b"/>
+                                            <rect x="145" y="236" width="50" height="5" rx="2" fill="#ec4899"/>
+                                            <rect x="135" y="248" width="80" height="5" rx="2" fill="#06b6d4"/>
+
+                                            <!-- Cursor blinking -->
+                                            <rect x="225" y="248" width="8" height="12" fill="#10b981">
+                                                <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+                                            </rect>
+
+                                            <!-- Laptop base -->
+                                            <path d="M90 290 L115 275 L285 275 L310 290 Z" fill="#4b5563" stroke="#6b7280" stroke-width="2"/>
+
+                                            <!-- Screen glow effect -->
+                                            <rect x="125" y="190" width="150" height="75" rx="4" fill="none" stroke="#60a5fa" stroke-width="2" opacity="0.4">
+                                                <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/>
+                                            </rect>
+                                        </g>
+
+                                        <!-- Legs under desk -->
+                                        <rect x="160" y="280" width="25" height="40" rx="8" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+                                        <rect x="215" y="280" width="25" height="40" rx="8" fill="url(#bodyGrad2)" stroke="#a78bfa" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Robot 3 - Kitoblar to'plami bilan robot -->
+                            <div class="robot-container" data-robot="3">
+                                <div class="robot-body">
+                                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <radialGradient id="glow3" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#10b981" stop-opacity="0.4"/>
+                                                <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                                            </radialGradient>
+                                            <linearGradient id="bodyGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#4a9a7a"/>
+                                                <stop offset="50%" stop-color="#3a8565"/>
+                                                <stop offset="100%" stop-color="#2d6a50"/>
+                                            </linearGradient>
+                                        </defs>
+
+                                        <circle cx="200" cy="200" r="180" fill="url(#glow3)"/>
+
+                                        <!-- Robot Body -->
+                                        <rect x="155" y="130" width="110" height="140" rx="22" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+
+                                        <!-- Chest panel -->
+                                        <rect x="175" y="160" width="70" height="50" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+                                        <rect x="185" y="170" width="50" height="8" rx="4" fill="#10b981">
+                                            <animate attributeName="width" values="50;30;50" dur="2s" repeatCount="indefinite"/>
+                                        </rect>
+                                        <rect x="185" y="185" width="35" height="8" rx="4" fill="#34d399">
+                                            <animate attributeName="width" values="35;50;35" dur="2s" repeatCount="indefinite"/>
+                                        </rect>
+
+                                        <!-- Robot Head -->
+                                        <rect x="145" y="40" width="130" height="95" rx="25" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+
+                                        <!-- Antenna -->
+                                        <line x1="210" y1="40" x2="210" y2="15" stroke="#34d399" stroke-width="3"/>
+                                        <polygon points="210,5 198,20 222,20" fill="#10b981">
+                                            <animate attributeName="fill" values="#10b981;#6ee7b7;#10b981" dur="1.5s" repeatCount="indefinite"/>
+                                        </polygon>
+
+                                        <!-- Happy eyes (^ ^) -->
+                                        <g class="robot-eyes">
+                                            <path d="M155 80 Q170 65 185 80" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                            <path d="M235 80 Q250 65 265 80" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                        </g>
+
+                                        <!-- Big smile -->
+                                        <path d="M175 105 Q210 130 245 105" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                                        <!-- Cheek blush -->
+                                        <ellipse cx="155" cy="95" rx="12" ry="8" fill="#f472b6" opacity="0.4"/>
+                                        <ellipse cx="265" cy="95" rx="12" ry="8" fill="#f472b6" opacity="0.4"/>
+
+                                        <!-- Left arm holding books -->
+                                        <rect x="85" y="160" width="70" height="22" rx="11" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+                                        <circle cx="85" cy="171" r="12" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+
+                                        <!-- Right arm waving -->
+                                        <rect x="265" y="140" width="60" height="22" rx="11" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2" transform="rotate(-30 295 151)"/>
+                                        <circle cx="315" cy="125" r="12" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2">
+                                            <animate attributeName="cy" values="125;120;125" dur="0.5s" repeatCount="indefinite"/>
+                                        </circle>
+
+                                        <!-- Stack of books in left hand -->
+                                        <g class="book-element">
+                                            <!-- Book 1 (bottom - red) -->
+                                            <rect x="50" y="180" width="80" height="25" rx="3" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+                                            <rect x="55" y="187" width="40" height="4" rx="2" fill="#fecaca"/>
+
+                                            <!-- Book 2 (middle - blue) -->
+                                            <rect x="55" y="158" width="75" height="22" rx="3" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+                                            <rect x="60" y="165" width="35" height="4" rx="2" fill="#bfdbfe"/>
+
+                                            <!-- Book 3 (top - yellow) -->
+                                            <rect x="52" y="138" width="70" height="20" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                                            <rect x="57" y="145" width="30" height="3" rx="1" fill="#fef3c7"/>
+
+                                            <!-- Floating sparkles around books -->
+                                            <circle cx="45" cy="160" r="4" fill="#fef3c7">
+                                                <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+                                                <animate attributeName="cy" values="165;155;165" dur="2s" repeatCount="indefinite"/>
+                                            </circle>
+                                            <circle cx="135" cy="145" r="3" fill="#93c5fd">
+                                                <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="0.7s"/>
+                                                <animate attributeName="cy" values="150;140;150" dur="2s" repeatCount="indefinite" begin="0.7s"/>
+                                            </circle>
+                                            <circle cx="90" cy="130" r="3" fill="#fca5a5">
+                                                <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" begin="1.3s"/>
+                                                <animate attributeName="cy" values="135;125;135" dur="2s" repeatCount="indefinite" begin="1.3s"/>
+                                            </circle>
+                                        </g>
+
+                                        <!-- Legs -->
+                                        <rect x="170" y="270" width="28" height="60" rx="10" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+                                        <rect x="222" y="270" width="28" height="60" rx="10" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+
+                                        <!-- Feet -->
+                                        <ellipse cx="184" cy="335" rx="24" ry="12" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+                                        <ellipse cx="236" cy="335" rx="24" ry="12" fill="url(#bodyGrad3)" stroke="#34d399" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Robot 4 - Texnologiya va kitob bilan robot -->
+                            <div class="robot-container" data-robot="4">
+                                <div class="robot-body">
+                                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <radialGradient id="glow4" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#ec4899" stop-opacity="0.4"/>
+                                                <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
+                                            </radialGradient>
+                                            <linearGradient id="bodyGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#9a5a8a"/>
+                                                <stop offset="50%" stop-color="#854a75"/>
+                                                <stop offset="100%" stop-color="#6a3d60"/>
+                                            </linearGradient>
+                                            <linearGradient id="tabletGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                <stop offset="0%" stop-color="#1f2937"/>
+                                                <stop offset="100%" stop-color="#111827"/>
+                                            </linearGradient>
+                                        </defs>
+
+                                        <circle cx="200" cy="200" r="180" fill="url(#glow4)"/>
+
+                                        <!-- Robot Body -->
+                                        <rect x="145" y="140" width="110" height="135" rx="20" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+
+                                        <!-- Heart on chest -->
+                                        <path d="M200 180 C200 170 185 165 185 180 C185 195 200 210 200 210 C200 210 215 195 215 180 C215 165 200 170 200 180" fill="#ec4899">
+                                            <animate attributeName="transform" values="scale(1);scale(1.1);scale(1)" dur="1s" repeatCount="indefinite" type="scale" additive="sum"/>
+                                        </path>
+
+                                        <!-- Robot Head -->
+                                        <rect x="135" y="45" width="130" height="95" rx="25" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+
+                                        <!-- Cute ears -->
+                                        <circle cx="135" cy="70" r="15" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+                                        <circle cx="265" cy="70" r="15" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+
+                                        <!-- Antenna with heart -->
+                                        <line x1="200" y1="45" x2="200" y2="25" stroke="#f472b6" stroke-width="3"/>
+                                        <path d="M200 15 C200 10 193 8 193 13 C193 18 200 23 200 23 C200 23 207 18 207 13 C207 8 200 10 200 15" fill="#ec4899">
+                                            <animate attributeName="fill" values="#ec4899;#f9a8d4;#ec4899" dur="1.5s" repeatCount="indefinite"/>
+                                        </path>
+
+                                        <!-- Sparkly eyes -->
+                                        <g class="robot-eyes">
+                                            <circle cx="170" cy="85" r="18" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+                                            <circle cx="170" cy="85" r="10" fill="#ec4899">
+                                                <animate attributeName="fill" values="#ec4899;#fbcfe8;#ec4899" dur="2s" repeatCount="indefinite"/>
+                                            </circle>
+                                            <!-- Star sparkle -->
+                                            <polygon points="178,78 180,82 184,82 181,85 182,89 178,87 174,89 175,85 172,82 176,82" fill="white" opacity="0.8">
+                                                <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1s" repeatCount="indefinite"/>
+                                            </polygon>
+
+                                            <circle cx="230" cy="85" r="18" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+                                            <circle cx="230" cy="85" r="10" fill="#ec4899">
+                                                <animate attributeName="fill" values="#ec4899;#fbcfe8;#ec4899" dur="2s" repeatCount="indefinite"/>
+                                            </circle>
+                                            <polygon points="238,78 240,82 244,82 241,85 242,89 238,87 234,89 235,85 232,82 236,82" fill="white" opacity="0.8">
+                                                <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1s" repeatCount="indefinite" begin="0.5s"/>
+                                            </polygon>
+                                        </g>
+
+                                        <!-- Cat smile :3 -->
+                                        <path d="M185 115 Q200 125 215 115" stroke="#f472b6" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                        <circle cx="180" cy="112" r="3" fill="#f472b6"/>
+                                        <circle cx="220" cy="112" r="3" fill="#f472b6"/>
+
+                                        <!-- Arms holding tablet and book -->
+                                        <rect x="80" y="175" width="65" height="22" rx="11" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+                                        <rect x="255" y="175" width="65" height="22" rx="11" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+
+                                        <!-- Left hand - Tablet -->
+                                        <g class="book-element">
+                                            <rect x="55" y="195" width="70" height="100" rx="8" fill="url(#tabletGrad)" stroke="#4b5563" stroke-width="2"/>
+                                            <rect x="62" y="205" width="56" height="80" rx="4" fill="#0f172a"/>
+
+                                            <!-- Tablet screen content -->
+                                            <rect x="68" y="215" width="44" height="6" rx="3" fill="#3b82f6"/>
+                                            <rect x="68" y="228" width="35" height="6" rx="3" fill="#10b981"/>
+                                            <rect x="68" y="241" width="40" height="6" rx="3" fill="#f59e0b"/>
+                                            <rect x="68" y="254" width="30" height="6" rx="3" fill="#8b5cf6"/>
+                                            <rect x="68" y="267" width="38" height="6" rx="3" fill="#ec4899"/>
+
+                                            <!-- Tablet glow -->
+                                            <rect x="62" y="205" width="56" height="80" rx="4" fill="none" stroke="#60a5fa" stroke-width="1" opacity="0.5">
+                                                <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/>
+                                            </rect>
+                                        </g>
+
+                                        <!-- Right hand - Book -->
+                                        <g class="book-element">
+                                            <rect x="275" y="195" width="65" height="90" rx="5" fill="#06b6d4" stroke="#0891b2" stroke-width="2"/>
+                                            <line x1="307" y1="195" x2="307" y2="285" stroke="#0891b2" stroke-width="3"/>
+                                            <rect x="282" y="210" width="20" height="4" rx="2" fill="#cffafe"/>
+                                            <rect x="282" y="222" width="18" height="4" rx="2" fill="#cffafe"/>
+                                            <rect x="282" y="234" width="22" height="4" rx="2" fill="#cffafe"/>
+                                            <rect x="314" y="210" width="20" height="4" rx="2" fill="#cffafe"/>
+                                            <rect x="314" y="222" width="15" height="4" rx="2" fill="#cffafe"/>
+                                            <rect x="314" y="234" width="18" height="4" rx="2" fill="#cffafe"/>
+                                        </g>
+
+                                        <!-- Legs -->
+                                        <rect x="165" y="275" width="28" height="55" rx="10" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+                                        <rect x="207" y="275" width="28" height="55" rx="10" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+
+                                        <!-- Cute shoes -->
+                                        <ellipse cx="179" cy="335" rx="25" ry="14" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+                                        <ellipse cx="221" cy="335" rx="25" ry="14" fill="url(#bodyGrad4)" stroke="#f472b6" stroke-width="2"/>
+                                        <!-- Shoe bows -->
+                                        <circle cx="179" cy="328" r="5" fill="#ec4899"/>
+                                        <circle cx="221" cy="328" r="5" fill="#ec4899"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Slider Indicators -->
+                            <div class="robot-indicators">
+                                <span class="robot-indicator active" data-slide="1"></span>
+                                <span class="robot-indicator" data-slide="2"></span>
+                                <span class="robot-indicator" data-slide="3"></span>
+                                <span class="robot-indicator" data-slide="4"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">⭐ Tavsiya etilgan mahsulotlar</h2>
+            <a href="{% url 'app:product_list' %}?featured=1" class="section-link">
+                Hammasi <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-4">
+            {% for product in featured_products %}
+            {% include 'app/includes/product_card.html' with product=product %}
+            {% empty %}
+            <div class="empty-state">
+                <p>Hozircha mahsulotlar yo'q</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- New Products -->
+<section class="section products-section bg-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">🆕 Yangi kelgan mahsulotlar</h2>
+            <a href="{% url 'app:product_list' %}?sort=-created_at" class="section-link">
+                Hammasi <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-4">
+            {% for product in new_products %}
+            {% include 'app/includes/product_card.html' with product=product %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Bestsellers -->
+<section class="section products-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">🔥 Eng ko'p sotilganlar</h2>
+            <a href="{% url 'app:product_list' %}?sort=popular" class="section-link">
+                Hammasi <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-4">
+            {% for product in bestseller_products %}
+            {% include 'app/includes/product_card.html' with product=product %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Brands -->
+{% if brands %}
+<section class="section brands-section">
+    <div class="container">
+        <h2 class="section-title text-center">Brendlar</h2>
+
+        <div class="brands-slider">
+            <div class="swiper brands-swiper">
+                <div class="swiper-wrapper">
+                    {% for brand in brands %}
+                    <div class="swiper-slide">
+                        <a href="{% url 'app:product_list' %}?brand={{ brand.slug }}" class="brand-card">
+                            {% if brand.logo %}
+                            <img src="{{ brand.logo.url }}" alt="{{ brand.name }}">
+                            {% else %}
+                            <span>{{ brand.name }}</span>
+                            {% endif %}
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Courses -->
+{% if featured_courses %}
+<section class="section courses-section bg-dark">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">🎓 IT Kurslar</h2>
+            <a href="{% url 'app:course_list' %}" class="section-link">
+                Barcha kurslar <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-4">
+            {% for course in featured_courses %}
+            <div class="course-card">
+                <div class="course-image">
+                    {% if course.thumbnail %}
+                    <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+                    {% else %}
+                    <div class="no-image"><i class="fas fa-graduation-cap"></i></div>
+                    {% endif %}
+                    <span class="course-level badge badge-{{ course.level }}">
+                        {{ course.get_level_display }}
+                    </span>
+                </div>
+                <div class="course-info">
+                    <h3><a href="{% url 'app:course_detail' slug=course.slug %}">{{ course.title }}</a></h3>
+                    <div class="course-meta">
+                        <span><i class="fas fa-clock"></i> {{ course.duration }}</span>
+                        <span><i class="fas fa-users"></i> {{ course.students_count }}</span>
+                    </div>
+                    <div class="course-price">
+                        {% if course.is_free %}
+                        <span class="free">Bepul</span>
+                        {% else %}
+                        {{ course.price|floatformat:0 }} so'm
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Features -->
+<section class="features-section">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>Bepul yetkazib berish</h4>
+                    <p>100,000 so'mdan ortiq xaridlarga</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>Xavfsiz to'lov</h4>
+                    <p>100% himoyalangan</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>24/7 Qo'llab-quvvatlash</h4>
+                    <p>Har doim yordam beramiz</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <div class="feature-text">
+                    <h4>Oson qaytarish</h4>
+                    <p>14 kun ichida qaytarish</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Hero Section */
+.hero-section {
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.categories-section {
+    border-top: none;
+}
+
+.hero-slide {
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.hero-slide::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0.4) 100%);
+}
+
+.hero-default {
+    background: linear-gradient(135deg, #0a1628 0%, #1a2d4a 50%, #0f2035 100%);
+    overflow: hidden;
+}
+
+/* Tech Grid */
+.tech-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+}
+
+/* Particles */
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(59, 130, 246, 0.6);
+    border-radius: 50%;
+    animation: particleFloat 20s infinite linear;
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Hero Container */
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+}
+
+/* Robot Slider */
+.robot-slider {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    flex-shrink: 0;
+}
+
+.robot-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.robot-container.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.robot-body {
+    width: 100%;
+    height: 100%;
+    animation: robotFloat 4s ease-in-out infinite;
+}
+
+@keyframes robotFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-15px) rotate(1deg); }
+}
+
+.robot-container svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 40px rgba(59, 130, 246, 0.3));
+}
+
+.robot-container[data-robot="2"] svg {
+    filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.3));
+}
+
+.robot-container[data-robot="3"] svg {
+    filter: drop-shadow(0 0 40px rgba(16, 185, 129, 0.3));
+}
+
+.robot-container[data-robot="4"] svg {
+    filter: drop-shadow(0 0 40px rgba(236, 72, 153, 0.3));
+}
+
+/* Book glow animation */
+.book-element {
+    animation: bookGlow 3s ease-in-out infinite;
+}
+
+@keyframes bookGlow {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.3)); }
+    50% { filter: drop-shadow(0 0 25px rgba(251, 191, 36, 0.6)); }
+}
+
+/* Robot Indicators */
+.robot-indicators {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.robot-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.robot-indicator:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.robot-indicator.active {
+    background: var(--primary);
+    transform: scale(1.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Swiper buttons */
+.btn-lg {
+    padding: 16px 32px;
+    font-size: 16px;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    color: white;
+    background: rgba(255,255,255,0.1);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 18px;
+}
+
+.swiper-pagination-bullet {
+    background: white;
+    opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+    background: var(--primary);
+}
+
+/* Features - Before Footer */
+.features-section {
+    background: var(--bg-card);
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-dark);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.feature-text h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.feature-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.section-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* Categories */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.category-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.category-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.category-icon img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.category-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.category-count {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Products Section */
+.bg-dark {
+    background: var(--bg-dark);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Brands */
+.brand-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    transition: all 0.3s;
+}
+
+.brand-card:hover {
+    border-color: var(--primary);
+}
+
+.brand-card img {
+    max-width: 120px;
+    max-height: 50px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: all 0.3s;
+}
+
+.brand-card:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+/* Courses */
+.course-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.course-image {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: var(--bg-dark);
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.course-level {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+.course-info {
+    padding: 20px;
+}
+
+.course-info h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.course-info h3 a {
+    color: var(--text-primary);
+}
+
+.course-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.course-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.course-price .free {
+    color: var(--success);
+}
+
+/* CTA */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 80px 0;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+.cta-content p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: 32px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.store-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(0,0,0,0.3);
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    transition: background 0.3s;
+}
+
+.store-btn:hover {
+    background: rgba(0,0,0,0.5);
+}
+
+.store-btn i {
+    font-size: 32px;
+}
+
+.store-btn small {
+    font-size: 11px;
+    opacity: 0.8;
+    display: block;
+}
+
+.store-btn span {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+@media (max-width: 1200px) {
+    .robot-slider {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .robot-slider {
+        width: 320px;
+        height: 320px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-slide {
+        min-height: 600px;
+    }
+
+    .robot-slider {
+        width: 280px;
+        height: 280px;
+    }
+
+    .cta-content h2 {
+        font-size: 28px;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .robot-slider {
+        width: 250px;
+        height: 250px;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Hero Slider
+    new Swiper('.hero-slider', {
+        loop: true,
+        autoplay: {
+            delay: 5000,
+        },
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+    });
+
+    // Brands Slider
+    new Swiper('.brands-swiper', {
+        slidesPerView: 2,
+        spaceBetween: 20,
+        loop: true,
+        autoplay: {
+            delay: 3000,
+        },
+        breakpoints: {
+            480: { slidesPerView: 3 },
+            768: { slidesPerView: 4 },
+            1024: { slidesPerView: 6 },
+        },
+    });
+
+    // Robot Slider
+    document.addEventListener('DOMContentLoaded', function() {
+        const robotContainers = document.querySelectorAll('.robot-container');
+        const indicators = document.querySelectorAll('.robot-indicator');
+        let currentRobot = 0;
+        const totalRobots = robotContainers.length;
+
+        function showRobot(index) {
+            robotContainers.forEach((container, i) => {
+                container.classList.remove('active');
+                indicators[i]?.classList.remove('active');
+            });
+
+            robotContainers[index]?.classList.add('active');
+            indicators[index]?.classList.add('active');
+        }
+
+        // Auto-slide every 4 seconds
+        setInterval(() => {
+            currentRobot = (currentRobot + 1) % totalRobots;
+            showRobot(currentRobot);
+        }, 4000);
+
+        // Click on indicators
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentRobot = index;
+                showRobot(currentRobot);
+            });
+        });
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        if (particlesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 15) + 's';
+
+                // Random colors
+                const colors = [
+                    'rgba(59, 130, 246, 0.6)',
+                    'rgba(139, 92, 246, 0.6)',
+                    'rgba(16, 185, 129, 0.6)',
+                    'rgba(236, 72, 153, 0.6)'
+                ];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.width = (3 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+    });
+</script>
+{% endblock %}

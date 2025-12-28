@@ -1,0 +1,267 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Buyurtma berish - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="{% url 'app:home' %}">Bosh sahifa</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="{% url 'app:cart' %}">Savatcha</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Buyurtma berish</span>
+        </nav>
+        <h1>Buyurtma berish</h1>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <form method="POST" class="checkout-form">
+            {% csrf_token %}
+            <div class="checkout-layout">
+                <div class="checkout-main">
+                    <!-- Contact Info -->
+                    <div class="checkout-section">
+                        <h3><span class="step-num">1</span> Aloqa ma'lumotlari</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Ism *</label>
+                                <input type="text" name="name" class="form-control" required
+                                       value="{{ user.first_name }} {{ user.last_name }}">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Telefon *</label>
+                                <input type="tel" name="phone" class="form-control" required
+                                       value="{{ user.phone }}" placeholder="+998">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control"
+                                       value="{{ user.email }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery -->
+                    <div class="checkout-section">
+                        <h3><span class="step-num">2</span> Yetkazib berish</h3>
+
+                        <div class="delivery-options">
+                            <label class="delivery-option">
+                                <input type="radio" name="delivery_type" value="delivery" checked>
+                                <div class="option-content">
+                                    <i class="fas fa-truck"></i>
+                                    <div>
+                                        <strong>Yetkazib berish</strong>
+                                        <span>Manzilingizga yetkazamiz</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="delivery-option">
+                                <input type="radio" name="delivery_type" value="pickup">
+                                <div class="option-content">
+                                    <i class="fas fa-store"></i>
+                                    <div>
+                                        <strong>Olib ketish</strong>
+                                        <span>Do'kondan olib keting</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div id="delivery-address">
+                            {% if addresses %}
+                            <div class="saved-addresses">
+                                <label class="form-label">Saqlangan manzillar</label>
+                                <div class="address-list">
+                                    {% for addr in addresses %}
+                                    <label class="address-option">
+                                        <input type="radio" name="saved_address" value="{{ addr.id }}"
+                                               {% if addr.is_default %}checked{% endif %}>
+                                        <div class="address-content">
+                                            <strong>{{ addr.title }}</strong>
+                                            <span>{{ addr.region }}, {{ addr.district }}, {{ addr.street }}</span>
+                                        </div>
+                                    </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Viloyat *</label>
+                                    <select name="region" class="form-control" id="region-select" required>
+                                        <option value="">Tanlang</option>
+                                        {% for region in regions %}
+                                        <option value="{{ region.id }}">{{ region.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tuman/Shahar *</label>
+                                    <select name="district" class="form-control" id="district-select" required>
+                                        <option value="">Avval viloyatni tanlang</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label class="form-label">Manzil *</label>
+                                    <textarea name="address" class="form-control" rows="2" required
+                                              placeholder="Ko'cha, uy, kvartira"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Note -->
+                    <div class="checkout-section">
+                        <h3><span class="step-num">3</span> Qo'shimcha</h3>
+                        <div class="form-group">
+                            <label class="form-label">Izoh</label>
+                            <textarea name="note" class="form-control" rows="3"
+                                      placeholder="Qo'shimcha ma'lumot..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="checkout-sidebar">
+                    <div class="order-summary">
+                        <h3>Buyurtma</h3>
+
+                        <div class="order-items">
+                            {% for item in cart_items %}
+                            <div class="order-item">
+                                <div class="item-image">
+                                    {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}" alt="">
+                                    {% endif %}
+                                    <span class="item-qty">{{ item.quantity }}</span>
+                                </div>
+                                <div class="item-info">
+                                    <span class="item-name">{{ item.product.name|truncatechars:30 }}</span>
+                                    <span class="item-price">{{ item.total_price|floatformat:0 }} so'm</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Mahsulotlar</span>
+                                <span>{{ cart.total|floatformat:0 }} so'm</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Yetkazib berish</span>
+                                <span class="delivery-cost">Bepul</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>Jami to'lov</span>
+                            <span>{{ cart.total|floatformat:0 }} so'm</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                            <i class="fas fa-check"></i> Buyurtma berish
+                        </button>
+
+                        <p class="terms-note">
+                            Buyurtma berib, siz <a href="#">foydalanish shartlari</a>ga rozilik bildirasiz
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header { background: var(--bg-card); padding: 32px 0; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .breadcrumb i { font-size: 10px; }
+    .page-header h1 { font-size: 28px; }
+
+    .checkout-layout { display: grid; grid-template-columns: 1fr 400px; gap: 32px; align-items: start; }
+
+    .checkout-section { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    .checkout-section h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; font-size: 18px; }
+    .step-num { width: 28px; height: 28px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group.full-width { grid-column: span 2; }
+
+    .delivery-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .delivery-option { cursor: pointer; }
+    .delivery-option input { display: none; }
+    .option-content { display: flex; align-items: center; gap: 16px; padding: 20px; border: 2px solid var(--border); border-radius: var(--radius); transition: all 0.2s; }
+    .delivery-option input:checked + .option-content { border-color: var(--primary); background: rgba(59,130,246,0.1); }
+    .option-content i { font-size: 24px; color: var(--primary); }
+    .option-content strong { display: block; }
+    .option-content span { font-size: 13px; color: var(--text-muted); }
+
+    .saved-addresses { margin-bottom: 24px; }
+    .address-list { display: flex; flex-direction: column; gap: 12px; }
+    .address-option { cursor: pointer; }
+    .address-option input { display: none; }
+    .address-content { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); transition: all 0.2s; }
+    .address-option input:checked + .address-content { border-color: var(--primary); background: rgba(59,130,246,0.1); }
+    .address-content strong { display: block; margin-bottom: 4px; }
+    .address-content span { font-size: 13px; color: var(--text-muted); }
+
+    .order-summary { background: var(--bg-card); border-radius: var(--radius); padding: 24px; position: sticky; top: 100px; }
+    .order-summary h3 { font-size: 18px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+    .order-items { max-height: 300px; overflow-y: auto; margin-bottom: 20px; }
+    .order-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .order-item:last-child { border-bottom: none; }
+    .item-image { width: 50px; height: 50px; border-radius: 8px; overflow: hidden; background: var(--bg-dark); position: relative; }
+    .item-image img { width: 100%; height: 100%; object-fit: cover; }
+    .item-qty { position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; background: var(--primary); border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+    .item-info { flex: 1; }
+    .item-name { display: block; font-size: 13px; margin-bottom: 4px; }
+    .item-price { font-size: 14px; font-weight: 500; color: var(--primary); }
+
+    .summary-details { padding: 16px 0; border-top: 1px solid var(--border); }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; color: var(--text-secondary); }
+    .delivery-cost { color: var(--success); }
+
+    .summary-total { display: flex; justify-content: space-between; padding: 20px 0; border-top: 1px solid var(--border); font-size: 20px; font-weight: 700; }
+    .summary-total span:last-child { color: var(--primary); }
+
+    .terms-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 16px; }
+    .terms-note a { color: var(--primary); }
+
+    @media (max-width: 1024px) { .checkout-layout { grid-template-columns: 1fr; } .order-summary { position: static; } }
+    @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .form-group.full-width { grid-column: span 1; } .delivery-options { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('region-select')?.addEventListener('change', async function() {
+        const districtSelect = document.getElementById('district-select');
+        districtSelect.innerHTML = '<option value="">Yuklanmoqda...</option>';
+
+        const response = await fetch(`{% url 'app:get_districts' %}?region_id=${this.value}`);
+        const data = await response.json();
+
+        districtSelect.innerHTML = '<option value="">Tanlang</option>';
+        data.districts.forEach(d => {
+            districtSelect.innerHTML += `<option value="${d.id}">${d.name}</option>`;
+        });
+    });
+
+    document.querySelectorAll('input[name="delivery_type"]').forEach(input => {
+        input.addEventListener('change', function() {
+            document.getElementById('delivery-address').style.display =
+                this.value === 'delivery' ? 'block' : 'none';
+        });
+    });
+</script>
+{% endblock %}

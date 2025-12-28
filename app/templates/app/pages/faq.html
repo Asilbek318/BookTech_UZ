@@ -1,0 +1,53 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Ko'p so'raladigan savollar - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="page-header"><div class="container"><h1>❓ Ko'p so'raladigan savollar</h1></div></div>
+
+<section class="section">
+    <div class="container">
+        <div class="faq-container">
+            {% for faq in faqs %}
+            <div class="faq-item">
+                <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    <span>{{ faq.question }}</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    <p>{{ faq.answer }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state"><i class="fas fa-question-circle"></i><h3>Savollar hali qo'shilmagan</h3></div>
+            {% endfor %}
+        </div>
+
+        <div class="faq-cta">
+            <h3>Javob topa olmadingizmi?</h3>
+            <p>Biz bilan bog'laning - yordam beramiz!</p>
+            <a href="{% url 'app:contact' %}" class="btn btn-primary">Aloqa</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header { background: var(--bg-card); padding: 40px 0; text-align: center; border-bottom: 1px solid var(--border); }
+    .page-header h1 { font-size: 32px; }
+    .faq-container { max-width: 800px; margin: 0 auto; }
+    .faq-item { background: var(--bg-card); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+    .faq-question { width: 100%; padding: 20px 24px; background: none; border: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: var(--text-primary); font-size: 16px; font-weight: 500; text-align: left; }
+    .faq-question i { transition: transform 0.3s; color: var(--primary); }
+    .faq-item.open .faq-question i { transform: rotate(180deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s; }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p { padding: 0 24px 20px; color: var(--text-secondary); line-height: 1.7; }
+    .faq-cta { text-align: center; margin-top: 60px; padding: 40px; background: var(--bg-card); border-radius: var(--radius); }
+    .faq-cta h3 { font-size: 24px; margin-bottom: 12px; }
+    .faq-cta p { color: var(--text-secondary); margin-bottom: 24px; }
+    .empty-state { text-align: center; padding: 80px; }
+    .empty-state i { font-size: 64px; color: var(--text-muted); margin-bottom: 20px; }
+</style>
+{% endblock %}

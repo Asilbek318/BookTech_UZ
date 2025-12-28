@@ -1,0 +1,211 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Savatcha - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1><i class="fas fa-shopping-cart"></i> Savatcha</h1>
+    </div>
+</div>
+
+<section class="section cart-section">
+    <div class="container">
+        {% if cart_items %}
+        <div class="cart-layout">
+            <div class="cart-items">
+                <div class="cart-header">
+                    <span class="col-product">Mahsulot</span>
+                    <span class="col-price">Narx</span>
+                    <span class="col-qty">Miqdor</span>
+                    <span class="col-total">Jami</span>
+                    <span class="col-action"></span>
+                </div>
+
+                {% for item in cart_items %}
+                <div class="cart-item" data-item-id="{{ item.id }}">
+                    <div class="col-product">
+                        <a href="{% url 'app:product_detail' slug=item.product.slug %}" class="item-image">
+                            {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                            {% else %}
+                            <div class="no-image"><i class="fas fa-image"></i></div>
+                            {% endif %}
+                        </a>
+                        <div class="item-info">
+                            <h4><a href="{% url 'app:product_detail' slug=item.product.slug %}">{{ item.product.name }}</a></h4>
+                            {% if item.variant %}<span class="variant">{{ item.variant.name }}</span>{% endif %}
+                            <span class="sku">SKU: {{ item.product.sku }}</span>
+                        </div>
+                    </div>
+
+                    <div class="col-price">
+                        <span class="price">{{ item.unit_price|floatformat:0 }} so'm</span>
+                    </div>
+
+                    <div class="col-qty">
+                        <div class="quantity-input">
+                            <button type="button" class="qty-btn minus" onclick="updateQty({{ item.id }}, -1)">-</button>
+                            <input type="number" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}"
+                                   onchange="updateCart({{ item.id }}, this.value)" class="qty-input">
+                            <button type="button" class="qty-btn plus" onclick="updateQty({{ item.id }}, 1)">+</button>
+                        </div>
+                    </div>
+
+                    <div class="col-total">
+                        <span class="total item-total">{{ item.total_price|floatformat:0 }} so'm</span>
+                    </div>
+
+                    <div class="col-action">
+                        <button class="remove-btn" onclick="removeItem({{ item.id }})" title="O'chirish">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary">
+                <h3>Buyurtma xulosasi</h3>
+
+                <div class="summary-row">
+                    <span>Mahsulotlar ({{ cart.total_items }})</span>
+                    <span class="cart-subtotal">{{ cart.total|floatformat:0 }} so'm</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Yetkazib berish</span>
+                    <span class="shipping">Hisoblanadi</span>
+                </div>
+
+                <div class="coupon-form">
+                    <input type="text" placeholder="Promo kod" class="form-control" id="coupon-code">
+                    <button class="btn btn-outline" onclick="applyCoupon()">Qo'llash</button>
+                </div>
+
+                <div class="summary-total">
+                    <span>Jami</span>
+                    <span class="cart-total">{{ cart.total|floatformat:0 }} so'm</span>
+                </div>
+
+                <a href="{% url 'app:checkout' %}" class="btn btn-primary btn-lg btn-block">
+                    Buyurtma berish <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="{% url 'app:product_list' %}" class="continue-shopping">
+                    <i class="fas fa-arrow-left"></i> Xaridni davom ettirish
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Savatcha bo'sh</h3>
+            <p>Hali mahsulot qo'shilmagan</p>
+            <a href="{% url 'app:product_list' %}" class="btn btn-primary">Xarid qilish</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header { background: var(--bg-card); padding: 32px 0; margin-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .page-header h1 { font-size: 28px; display: flex; align-items: center; gap: 12px; }
+
+    .cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: start; }
+
+    .cart-items { background: var(--bg-card); border-radius: var(--radius); overflow: hidden; }
+
+    .cart-header { display: grid; grid-template-columns: 2fr 1fr 140px 1fr 50px; gap: 16px; padding: 16px 24px; background: var(--bg-dark); font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+
+    .cart-item { display: grid; grid-template-columns: 2fr 1fr 140px 1fr 50px; gap: 16px; padding: 24px; border-bottom: 1px solid var(--border); align-items: center; }
+
+    .col-product { display: flex; gap: 16px; align-items: center; }
+    .item-image { width: 80px; height: 80px; border-radius: 8px; overflow: hidden; background: var(--bg-dark); flex-shrink: 0; }
+    .item-image img { width: 100%; height: 100%; object-fit: cover; }
+    .no-image { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+
+    .item-info h4 { font-size: 15px; margin-bottom: 4px; }
+    .item-info h4 a { color: var(--text-primary); }
+    .item-info h4 a:hover { color: var(--primary); }
+    .item-info .variant { display: block; font-size: 13px; color: var(--text-secondary); }
+    .item-info .sku { font-size: 12px; color: var(--text-muted); }
+
+    .col-price .price { font-weight: 500; }
+
+    .quantity-input { display: flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; width: fit-content; }
+    .qty-btn { width: 36px; height: 36px; background: var(--bg-dark); border: none; color: var(--text-primary); cursor: pointer; }
+    .qty-btn:hover { background: var(--bg-light); }
+    .qty-input { width: 50px; height: 36px; text-align: center; border: none; background: var(--bg-card); color: var(--text-primary); }
+
+    .col-total .total { font-weight: 600; color: var(--primary); }
+
+    .remove-btn { width: 40px; height: 40px; background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
+    .remove-btn:hover { background: var(--danger); border-color: var(--danger); color: white; }
+
+    .cart-summary { background: var(--bg-card); border-radius: var(--radius); padding: 24px; position: sticky; top: 100px; }
+    .cart-summary h3 { font-size: 18px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 16px; color: var(--text-secondary); }
+
+    .coupon-form { display: flex; gap: 8px; margin: 24px 0; }
+    .coupon-form .form-control { flex: 1; }
+
+    .summary-total { display: flex; justify-content: space-between; padding: 20px 0; border-top: 1px solid var(--border); margin-bottom: 20px; font-size: 20px; font-weight: 700; }
+    .cart-total { color: var(--primary); }
+
+    .continue-shopping { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; color: var(--text-secondary); font-size: 14px; }
+    .continue-shopping:hover { color: var(--primary); }
+
+    .empty-state { text-align: center; padding: 80px 20px; }
+    .empty-state i { font-size: 80px; color: var(--text-muted); margin-bottom: 24px; }
+    .empty-state h3 { font-size: 24px; margin-bottom: 12px; }
+    .empty-state p { color: var(--text-secondary); margin-bottom: 24px; }
+
+    @media (max-width: 1024px) {
+        .cart-layout { grid-template-columns: 1fr; }
+        .cart-summary { position: static; }
+    }
+    @media (max-width: 768px) {
+        .cart-header { display: none; }
+        .cart-item { grid-template-columns: 1fr; gap: 12px; }
+        .col-product { flex-direction: column; align-items: flex-start; }
+        .item-image { width: 100%; height: auto; aspect-ratio: 1; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    async function updateCart(itemId, quantity) {
+        const result = await fetchAPI('{% url "app:cart_update" %}', { item_id: itemId, quantity: quantity });
+        if (result.success) {
+            document.querySelector(`[data-item-id="${itemId}"] .item-total`).textContent = result.item_total.toLocaleString() + ' so\'m';
+            document.querySelector('.cart-subtotal').textContent = result.cart_sum.toLocaleString() + ' so\'m';
+            document.querySelector('.cart-total').textContent = result.cart_sum.toLocaleString() + ' so\'m';
+            document.querySelector('.cart-count').textContent = result.cart_total;
+        }
+    }
+
+    function updateQty(itemId, delta) {
+        const input = document.querySelector(`[data-item-id="${itemId}"] .qty-input`);
+        const newVal = Math.max(1, parseInt(input.value) + delta);
+        input.value = newVal;
+        updateCart(itemId, newVal);
+    }
+
+    async function removeItem(itemId) {
+        if (!confirm("O'chirishni tasdiqlaysizmi?")) return;
+        const result = await fetchAPI('{% url "app:cart_remove" %}', { item_id: itemId });
+        if (result.success) {
+            document.querySelector(`[data-item-id="${itemId}"]`).remove();
+            document.querySelector('.cart-subtotal').textContent = result.cart_sum.toLocaleString() + ' so\'m';
+            document.querySelector('.cart-total').textContent = result.cart_sum.toLocaleString() + ' so\'m';
+            document.querySelector('.cart-count').textContent = result.cart_total;
+            if (result.cart_total === 0) location.reload();
+        }
+    }
+</script>
+{% endblock %}

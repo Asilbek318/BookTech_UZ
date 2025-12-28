@@ -1,0 +1,361 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Profilni tahrirlash - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header-simple">
+        <a href="{% url 'app:profile' %}" class="back-link">
+            <i class="fas fa-arrow-left"></i> Profilga qaytish
+        </a>
+        <h1>Profilni tahrirlash</h1>
+    </div>
+
+    <div class="edit-layout">
+        <!-- Asosiy ma'lumotlar -->
+        <div class="form-card">
+            <h3><i class="fas fa-user"></i> Shaxsiy ma'lumotlar</h3>
+
+            <form method="POST" enctype="multipart/form-data" id="profile-form">
+                {% csrf_token %}
+
+                <!-- Avatar -->
+                <div class="avatar-upload">
+                    <div class="current-avatar" id="avatar-preview">
+                        {% if user.avatar %}
+                        <img src="{{ user.avatar.url }}" alt="{{ user.username }}" id="avatar-img">
+                        {% else %}
+                        <div class="avatar-placeholder" id="avatar-placeholder">
+                            {{ user.first_name|first|default:user.username|first|upper }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="avatar-actions">
+                        <input type="file" name="avatar" id="avatar-input" accept="image/*" hidden>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('avatar-input').click()">
+                            <i class="fas fa-camera"></i> Rasm tanlash
+                        </button>
+                        {% if user.avatar %}
+                        <button type="button" class="btn btn-outline btn-sm text-danger" onclick="removeAvatar()">
+                            <i class="fas fa-trash"></i> O'chirish
+                        </button>
+                        {% endif %}
+                        <p class="avatar-hint">JPG, PNG. Maksimum 2MB</p>
+                    </div>
+                </div>
+
+                <!-- Form fields -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Ism</label>
+                        <input type="text" name="first_name" class="form-control"
+                               value="{{ user.first_name }}" placeholder="Ismingiz">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Familiya</label>
+                        <input type="text" name="last_name" class="form-control"
+                               value="{{ user.last_name }}" placeholder="Familiyangiz">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-control" value="{{ user.username }}" disabled>
+                        <small class="form-hint">Username o'zgartirib bo'lmaydi</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Telefon</label>
+                        <input type="tel" name="phone" class="form-control"
+                               value="{{ user.phone }}" placeholder="+998 90 123 45 67">
+                    </div>
+                    <div class="form-group full-width">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control"
+                               value="{{ user.email }}" placeholder="email@example.com">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'app:profile' %}" class="btn btn-outline">
+                        <i class="fas fa-times"></i> Bekor qilish
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Saqlash
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Parol o'zgartirish -->
+        <div class="form-card">
+            <h3><i class="fas fa-lock"></i> Parolni o'zgartirish</h3>
+
+            <form method="POST" action="{% url 'app:profile_edit' %}" id="password-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="change_password">
+
+                <div class="form-group">
+                    <label class="form-label">Joriy parol</label>
+                    <div class="input-icon">
+                        <input type="password" name="current_password" class="form-control"
+                               placeholder="Joriy parolingiz" id="current-password">
+                        <button type="button" class="toggle-password" onclick="togglePassword('current-password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Yangi parol</label>
+                    <div class="input-icon">
+                        <input type="password" name="new_password" class="form-control"
+                               placeholder="Yangi parol" id="new-password">
+                        <button type="button" class="toggle-password" onclick="togglePassword('new-password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="password-strength"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Yangi parol (qayta)</label>
+                    <div class="input-icon">
+                        <input type="password" name="new_password2" class="form-control"
+                               placeholder="Yangi parolni tasdiqlang" id="new-password2">
+                        <button type="button" class="toggle-password" onclick="togglePassword('new-password2')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <small class="password-match" id="password-match"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="change-password-btn" disabled>
+                        <i class="fas fa-key"></i> Parolni o'zgartirish
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Hisobni o'chirish -->
+        <div class="form-card danger-zone">
+            <h3><i class="fas fa-exclamation-triangle"></i> Xavfli zona</h3>
+            <p>Hisobingizni o'chirsangiz, barcha ma'lumotlaringiz yo'qoladi va qayta tiklab bo'lmaydi.</p>
+            <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                <i class="fas fa-trash"></i> Hisobni o'chirish
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="delete-modal">
+    <div class="modal-content">
+        <h3><i class="fas fa-exclamation-triangle"></i> Rostdan ham o'chirmoqchimisiz?</h3>
+        <p>Bu amalni ortga qaytarib bo'lmaydi. Barcha buyurtmalaringiz, sharhlaringiz va ma'lumotlaringiz o'chib ketadi.</p>
+        <div class="modal-actions">
+            <button class="btn btn-outline" onclick="closeModal()">Bekor qilish</button>
+            <form method="POST" action="{% url 'app:profile_edit' %}" style="display: inline;">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete_account">
+                <button type="submit" class="btn btn-danger">Ha, o'chirish</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header-simple { padding: 32px 0; margin-bottom: 32px; }
+    .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 14px; margin-bottom: 16px; }
+    .back-link:hover { color: var(--primary); }
+    .page-header-simple h1 { font-size: 28px; }
+
+    .edit-layout { display: flex; flex-direction: column; gap: 24px; max-width: 600px; }
+
+    .form-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; }
+    .form-card h3 { display: flex; align-items: center; gap: 10px; font-size: 18px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .form-card h3 i { color: var(--primary); }
+
+    .avatar-upload { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .current-avatar { width: 100px; height: 100px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+    .current-avatar img, .avatar-placeholder { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-placeholder { background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 700; color: white; }
+    .avatar-actions { display: flex; flex-direction: column; gap: 8px; }
+    .avatar-actions .btn { justify-content: flex-start; }
+    .avatar-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group.full-width { grid-column: span 2; }
+    .form-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .input-icon { position: relative; }
+    .input-icon .form-control { padding-right: 48px; }
+    .toggle-password { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; }
+    .toggle-password:hover { color: var(--primary); }
+
+    .password-strength { height: 4px; border-radius: 2px; margin-top: 8px; background: var(--border); overflow: hidden; }
+    .password-strength::after { content: ''; display: block; height: 100%; width: 0; transition: all 0.3s; }
+    .password-strength.weak::after { width: 33%; background: var(--danger); }
+    .password-strength.medium::after { width: 66%; background: var(--warning); }
+    .password-strength.strong::after { width: 100%; background: var(--success); }
+
+    .password-match { font-size: 12px; margin-top: 4px; }
+    .password-match.match { color: var(--success); }
+    .password-match.no-match { color: var(--danger); }
+
+    .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+    .danger-zone { border: 1px solid var(--danger); }
+    .danger-zone h3 { color: var(--danger); }
+    .danger-zone h3 i { color: var(--danger); }
+    .danger-zone p { color: var(--text-secondary); font-size: 14px; margin-bottom: 16px; }
+
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-danger:hover { background: #dc2626; }
+
+    .text-danger { color: var(--danger) !important; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
+    .modal.show { display: flex; }
+    .modal-content { background: var(--bg-card); border-radius: var(--radius); padding: 32px; max-width: 450px; text-align: center; }
+    .modal-content h3 { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--danger); margin-bottom: 16px; }
+    .modal-content p { color: var(--text-secondary); margin-bottom: 24px; }
+    .modal-actions { display: flex; gap: 12px; justify-content: center; }
+
+    @media (max-width: 768px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .form-group.full-width { grid-column: span 1; }
+        .avatar-upload { flex-direction: column; text-align: center; }
+        .avatar-actions { align-items: center; }
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Avatar preview
+    document.getElementById('avatar-input').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Check file size (max 2MB)
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Fayl hajmi 2MB dan oshmasligi kerak');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = document.getElementById('avatar-preview');
+                preview.innerHTML = `<img src="${e.target.result}" alt="Preview" id="avatar-img">`;
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Remove avatar
+    function removeAvatar() {
+        if (confirm("Rasmni o'chirishni tasdiqlaysizmi?")) {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'remove_avatar';
+            input.value = '1';
+            document.getElementById('profile-form').appendChild(input);
+            document.getElementById('profile-form').submit();
+        }
+    }
+
+    // Toggle password visibility
+    function togglePassword(inputId) {
+        const input = document.getElementById(inputId);
+        const icon = input.nextElementSibling.querySelector('i');
+
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+
+    // Password strength checker
+    document.getElementById('new-password').addEventListener('input', function(e) {
+        const password = e.target.value;
+        const strength = document.getElementById('password-strength');
+        const btn = document.getElementById('change-password-btn');
+
+        strength.className = 'password-strength';
+
+        if (password.length === 0) {
+            btn.disabled = true;
+            return;
+        }
+
+        let score = 0;
+        if (password.length >= 8) score++;
+        if (/[A-Z]/.test(password)) score++;
+        if (/[0-9]/.test(password)) score++;
+        if (/[^A-Za-z0-9]/.test(password)) score++;
+
+        if (score <= 1) {
+            strength.classList.add('weak');
+        } else if (score <= 2) {
+            strength.classList.add('medium');
+        } else {
+            strength.classList.add('strong');
+        }
+
+        checkPasswordMatch();
+    });
+
+    // Password match checker
+    document.getElementById('new-password2').addEventListener('input', checkPasswordMatch);
+
+    function checkPasswordMatch() {
+        const pass1 = document.getElementById('new-password').value;
+        const pass2 = document.getElementById('new-password2').value;
+        const matchText = document.getElementById('password-match');
+        const btn = document.getElementById('change-password-btn');
+        const currentPass = document.getElementById('current-password').value;
+
+        if (pass2.length === 0) {
+            matchText.textContent = '';
+            matchText.className = 'password-match';
+            btn.disabled = true;
+            return;
+        }
+
+        if (pass1 === pass2) {
+            matchText.textContent = '✓ Parollar mos';
+            matchText.className = 'password-match match';
+            btn.disabled = !(pass1.length >= 8 && currentPass.length > 0);
+        } else {
+            matchText.textContent = '✗ Parollar mos emas';
+            matchText.className = 'password-match no-match';
+            btn.disabled = true;
+        }
+    }
+
+    document.getElementById('current-password').addEventListener('input', checkPasswordMatch);
+
+    // Delete account modal
+    function confirmDelete() {
+        document.getElementById('delete-modal').classList.add('show');
+    }
+
+    function closeModal() {
+        document.getElementById('delete-modal').classList.remove('show');
+    }
+
+    // Close modal on outside click
+    document.getElementById('delete-modal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+</script>
+{% endblock %}

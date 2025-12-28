@@ -1,0 +1,164 @@
+{% extends 'app/base.html' %}
+
+{% block title %}{{ course.title }} - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="course-hero" {% if course.thumbnail %}style="background-image: url('{{ course.thumbnail.url }}')"{% endif %}>
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="{% url 'app:home' %}">Bosh sahifa</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="{% url 'app:course_list' %}">Kurslar</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>{{ course.title|truncatechars:30 }}</span>
+        </nav>
+        <div class="hero-content">
+            <span class="level-badge level-{{ course.level }}">{{ course.get_level_display }}</span>
+            <h1>{{ course.title }}</h1>
+            <p>{{ course.short_description }}</p>
+            <div class="course-stats">
+                <span><i class="fas fa-users"></i> {{ course.students_count }} o'quvchi</span>
+                <span><i class="fas fa-clock"></i> {{ course.duration }}</span>
+                <span><i class="fas fa-play-circle"></i> {{ course.lessons_count }} dars</span>
+                <span><i class="fas fa-eye"></i> {{ course.views_count }} ko'rishlar</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="course-layout">
+            <div class="course-main">
+                <div class="course-section">
+                    <h3>Kurs haqida</h3>
+                    <div class="course-description">{{ course.description|safe }}</div>
+                </div>
+
+                {% if course.what_you_learn %}
+                <div class="course-section">
+                    <h3>Nimalarni o'rganasiz</h3>
+                    <ul class="learn-list">
+                        {% for item in course.what_you_learn %}
+                        <li><i class="fas fa-check"></i> {{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if course.requirements %}
+                <div class="course-section">
+                    <h3>Talablar</h3>
+                    <ul class="requirements-list">
+                        {% for req in course.requirements %}
+                        <li><i class="fas fa-dot-circle"></i> {{ req }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="course-sidebar">
+                <div class="enroll-card">
+                    <div class="price-box">
+                        {% if course.is_free %}
+                        <span class="price free">Bepul</span>
+                        {% else %}
+                        <span class="price">{{ course.price|floatformat:0 }} so'm</span>
+                        {% endif %}
+                    </div>
+                    <button class="btn btn-primary btn-lg btn-block">
+                        <i class="fas fa-play"></i> Kursni boshlash
+                    </button>
+                    <ul class="course-includes">
+                        <li><i class="fas fa-play-circle"></i> {{ course.lessons_count }} video darslar</li>
+                        <li><i class="fas fa-clock"></i> {{ course.duration }} davomiylik</li>
+                        <li><i class="fas fa-mobile-alt"></i> Mobil qurilmalarda kirish</li>
+                        <li><i class="fas fa-certificate"></i> Sertifikat</li>
+                        <li><i class="fas fa-infinity"></i> Cheksiz kirish</li>
+                    </ul>
+                </div>
+
+                {% if course.instructor %}
+                <div class="instructor-card">
+                    <h4>O'qituvchi</h4>
+                    <div class="instructor-info">
+                        <div class="instructor-avatar">{{ course.instructor.first_name|first }}</div>
+                        <div>
+                            <strong>{{ course.instructor.get_full_name }}</strong>
+                            <span>{{ course.instructor.bio|truncatechars:50 }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if related_courses %}
+        <div class="related-section">
+            <h3>O'xshash kurslar</h3>
+            <div class="grid grid-4">
+                {% for c in related_courses %}
+                <div class="course-card-mini">
+                    <a href="{% url 'app:course_detail' slug=c.slug %}">
+                        {% if c.thumbnail %}<img src="{{ c.thumbnail.url }}" alt="">{% endif %}
+                        <h4>{{ c.title }}</h4>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .course-hero { background: linear-gradient(135deg, #1e293b, #0f172a); background-size: cover; background-position: center; padding: 60px 0; position: relative; }
+    .course-hero::before { content: ''; position: absolute; inset: 0; background: rgba(15,23,42,0.9); }
+    .course-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+    .breadcrumb a:hover { color: var(--primary); }
+    .breadcrumb i { font-size: 10px; }
+    .hero-content { max-width: 700px; }
+    .level-badge { display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 13px; margin-bottom: 16px; }
+    .level-beginner { background: var(--success); }
+    .hero-content h1 { font-size: 36px; margin-bottom: 16px; }
+    .hero-content > p { font-size: 18px; color: var(--text-secondary); margin-bottom: 24px; }
+    .course-stats { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary); }
+    .course-stats i { margin-right: 6px; color: var(--primary); }
+
+    .course-layout { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+    .course-section { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    .course-section h3 { font-size: 18px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .course-description { line-height: 1.8; color: var(--text-secondary); }
+    .learn-list, .requirements-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .learn-list li, .requirements-list li { display: flex; gap: 12px; font-size: 14px; }
+    .learn-list i { color: var(--success); }
+    .requirements-list i { color: var(--text-muted); }
+
+    .enroll-card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+    .price-box { text-align: center; margin-bottom: 20px; }
+    .price { font-size: 32px; font-weight: 700; color: var(--primary); }
+    .price.free { color: var(--success); }
+    .course-includes { list-style: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .course-includes li { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 14px; color: var(--text-secondary); }
+    .course-includes i { color: var(--primary); width: 20px; }
+
+    .instructor-card { background: var(--bg-card); border-radius: var(--radius); padding: 20px; }
+    .instructor-card h4 { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .instructor-info { display: flex; gap: 16px; align-items: center; }
+    .instructor-avatar { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
+    .instructor-info strong { display: block; }
+    .instructor-info span { font-size: 13px; color: var(--text-muted); }
+
+    .related-section { margin-top: 60px; }
+    .related-section h3 { font-size: 24px; margin-bottom: 24px; }
+    .course-card-mini { background: var(--bg-card); border-radius: var(--radius); overflow: hidden; }
+    .course-card-mini img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .course-card-mini h4 { padding: 16px; font-size: 14px; }
+
+    @media (max-width: 1024px) { .course-layout { grid-template-columns: 1fr; } .learn-list { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}

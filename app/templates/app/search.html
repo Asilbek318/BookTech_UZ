@@ -1,0 +1,58 @@
+{% extends 'app/base.html' %}
+
+{% block title %}Qidiruv: {{ query }} - BookTech.uz{% endblock %}
+
+{% block content %}
+<div class="page-header"><div class="container"><h1>🔍 Qidiruv natijalari</h1><p>"{{ query }}" so'rovi bo'yicha {{ products_count }} ta mahsulot topildi</p></div></div>
+
+<section class="section">
+    <div class="container">
+        {% if products %}
+        <h2 class="section-title">Mahsulotlar</h2>
+        <div class="grid grid-4">
+            {% for product in products %}
+            {% include 'app/includes/product_card.html' %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if courses %}
+        <h2 class="section-title" style="margin-top: 60px;">IT Kurslar</h2>
+        <div class="grid grid-4">
+            {% for course in courses %}
+            <div class="course-card-mini">
+                <a href="{% url 'app:course_detail' slug=course.slug %}">
+                    {% if course.thumbnail %}<img src="{{ course.thumbnail.url }}" alt="">{% endif %}
+                    <h4>{{ course.title }}</h4>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if not products and not courses %}
+        <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h3>Hech narsa topilmadi</h3>
+            <p>"{{ query }}" so'rovi bo'yicha natija yo'q</p>
+            <a href="{% url 'app:product_list' %}" class="btn btn-primary">Barcha mahsulotlar</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header { background: var(--bg-card); padding: 40px 0; text-align: center; border-bottom: 1px solid var(--border); }
+    .page-header h1 { font-size: 28px; margin-bottom: 8px; }
+    .page-header p { color: var(--text-secondary); }
+    .course-card-mini { background: var(--bg-card); border-radius: var(--radius); overflow: hidden; }
+    .course-card-mini img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .course-card-mini h4 { padding: 16px; font-size: 14px; }
+    .empty-state { text-align: center; padding: 80px; }
+    .empty-state i { font-size: 64px; color: var(--text-muted); margin-bottom: 20px; }
+    .empty-state h3 { margin-bottom: 12px; }
+    .empty-state p { color: var(--text-secondary); margin-bottom: 24px; }
+</style>
+{% endblock %}

@@ -1,0 +1,644 @@
+<!-- templates/app/includes/header.html -->
+{% load static %}
+<header class="header">
+    <div class="container">
+        <div class="header-inner">
+            <!-- Logo -->
+            <a href="{% url 'app:home' %}" class="logo">
+                <img src="{% static 'app/images/logo.png' %}" alt="BookTech" class="logo-img">
+                <span class="logo-text">BookTech<span>.uz</span></span>
+            </a>
+
+            <!-- Search -->
+            <div class="search-box">
+                <form action="{% url 'app:search' %}" method="GET">
+                    <input type="text" name="q" placeholder="Mahsulot, kitob, kurs qidirish..."
+                           value="{{ query|default:'' }}" autocomplete="off" id="search-input">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="search-results" id="search-results"></div>
+            </div>
+
+            <!-- Nav + Categories -->
+            <nav class="header-nav">
+                <a href="{% url 'app:home' %}" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh sahifa</span>
+                </a>
+
+                <a href="{% url 'app:product_list' %}" class="nav-link">
+                    <i class="fas fa-box"></i>
+                    <span>Mahsulotlar</span>
+                </a>
+
+                <a href="{% url 'app:course_list' %}" class="nav-link">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Kurslar</span>
+                </a>
+
+                <a href="{% url 'app:service_list' %}" class="nav-link">
+                    <i class="fas fa-cogs"></i>
+                    <span>Xizmatlar</span>
+                </a>
+
+                <!-- Kategoriyalar -->
+                {% for category in categories %}
+                <a href="{% url 'app:category_detail' slug=category.slug %}" class="nav-link">
+                    {% if category.icon %}{{ category.icon }}{% endif %}
+                    <span>{{ category.name }}</span>
+                </a>
+                {% empty %}
+                <a href="{% url 'app:product_list' %}?category=kitoblar" class="nav-link">
+                    📚 <span>Kitoblar</span>
+                </a>
+                <a href="{% url 'app:product_list' %}?category=texnika" class="nav-link">
+                    💻 <span>Texnika</span>
+                </a>
+                <a href="{% url 'app:product_list' %}?category=telefonlar" class="nav-link">
+                    📱 <span>Telefonlar</span>
+                </a>
+                {% endfor %}
+            </nav>
+
+            <!-- Actions -->
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                <a href="{% url 'app:wishlist' %}" class="action-btn" title="Sevimlilar">
+                    <i class="fas fa-heart"></i>
+                </a>
+                {% endif %}
+
+                <a href="{% url 'app:cart' %}" class="action-btn cart-btn" title="Savatcha">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">{{ cart_count|default:0 }}</span>
+                </a>
+
+                {% if user.is_authenticated %}
+                <div class="user-dropdown">
+                    <button class="action-btn user-btn">
+                        {% if user.avatar %}
+                        <img src="{{ user.avatar.url }}" alt="{{ user.username }}">
+                        {% else %}
+                        <i class="fas fa-user"></i>
+                        {% endif %}
+                    </button>
+                    <div class="dropdown-menu">
+                        <div class="dropdown-header">
+                            <strong>{{ user.first_name|default:user.username }}</strong>
+                            <span>{{ user.email }}</span>
+                        </div>
+                        <a href="{% url 'app:profile' %}"><i class="fas fa-user"></i> Profil</a>
+                        <a href="{% url 'app:order_list' %}"><i class="fas fa-box"></i> Buyurtmalarim</a>
+                        <a href="{% url 'app:wishlist' %}"><i class="fas fa-heart"></i> Sevimlilar</a>
+                        <a href="{% url 'app:address_list' %}"><i class="fas fa-map-marker-alt"></i> Manzillar</a>
+                        <hr>
+                        <a href="{% url 'app:logout' %}" class="text-danger"><i class="fas fa-sign-out-alt"></i> Chiqish</a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{% url 'app:login' %}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-sign-in-alt"></i> Kirish
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-header">
+        <span class="logo-text">BookTech<span>.uz</span></span>
+        <button class="close-btn" id="close-menu"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="mobile-menu-body">
+        <form action="{% url 'app:search' %}" method="GET" class="mobile-search">
+            <input type="text" name="q" placeholder="Qidirish...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+
+        <nav class="mobile-nav">
+            <a href="{% url 'app:home' %}"><i class="fas fa-home"></i> Bosh sahifa</a>
+            <a href="{% url 'app:product_list' %}"><i class="fas fa-box"></i> Kompyuterlar va qurilmalar</a>
+            <a href="{% url 'app:course_list' %}"><i class="fas fa-graduation-cap"></i>Robototexnika va STEM</a>
+            <a href="{% url 'app:service_list' %}"><i class="fas fa-cogs"></i>IT kurslar</a>
+            <a href="{% url 'app:contact' %}"><i class="fas fa-envelope"></i> Aloqa</a>
+        </nav>
+
+        <!-- Mobile kategoriyalar -->
+        <div class="mobile-categories">
+            <h4>Kategoriyalar</h4>
+            {% for category in categories %}
+            <a href="{% url 'app:category_detail' slug=category.slug %}">
+                {% if category.icon %}{{ category.icon }}{% endif %}
+                {{ category.name }}
+            </a>
+            {% empty %}
+            <a href="{% url 'app:product_list' %}?category=kitoblar">📚 Kitoblar va o'quv qurollari</a>
+            <a href="{% url 'app:product_list' %}?category=texnika">💻 Maishiy Texnika qurilmalari</a>
+            <a href="{% url 'app:product_list' %}?category=telefonlar">📱 IT loyihalar</a>
+            {% endfor %}
+        </div>
+
+        {% if not user.is_authenticated %}
+        <div class="mobile-auth">
+            <a href="{% url 'app:login' %}" class="btn btn-primary btn-block">Kirish</a>
+            <a href="{% url 'app:register' %}" class="btn btn-outline btn-block">Ro'yxatdan o'tish</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<div class="mobile-overlay" id="mobile-overlay"></div>
+
+<style>
+    .header {
+        background: var(--bg-card);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .header .container {
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 16px 0;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: 30px;
+    }
+
+    .logo-img {
+        height: 45px;
+        width: 45px;
+        object-fit: cover;
+        border-radius: 50%;
+        background: #fff;
+        padding: 5px;
+    }
+
+    .logo-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .logo-text span {
+        color: var(--primary);
+    }
+
+    .search-box {
+        flex: 1;
+        max-width: 350px;
+        position: relative;
+        margin-right: 20px;
+    }
+
+    .search-box form {
+        display: flex;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+    }
+
+    .search-box input {
+        flex: 1;
+        padding: 12px 16px;
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        font-size: 14px;
+    }
+
+    .search-box input:focus {
+        outline: none;
+    }
+
+    .search-box button {
+        padding: 12px 16px;
+        background: var(--primary);
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+
+    .search-results {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-top: 8px;
+        display: none;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .search-results.show {
+        display: block;
+    }
+
+    .search-result-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.2s;
+    }
+
+    .search-result-item:hover {
+        background: var(--bg-light);
+    }
+
+    .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 1;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: var(--radius);
+        color: var(--text-secondary);
+        font-size: 14px;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+
+    .nav-link:hover {
+        background: var(--bg-light);
+        color: var(--text-primary);
+    }
+
+    /* Nav ikonkalar ranglari */
+    .nav-link .fa-home { color: #3b82f6; }
+    .nav-link .fa-box { color: #f97316; }
+    .nav-link .fa-graduation-cap { color: #10b981; }
+    .nav-link .fa-cogs { color: #8b5cf6; }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .action-btn {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-secondary);
+        font-size: 18px;
+        transition: all 0.2s;
+        position: relative;
+    }
+
+    .action-btn:hover {
+        background: var(--bg-light);
+        color: var(--text-primary);
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: var(--secondary);
+        color: white;
+        font-size: 11px;
+        font-weight: 600;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .user-dropdown {
+        position: relative;
+    }
+
+    .user-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: var(--radius);
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        min-width: 220px;
+        margin-top: 8px;
+        padding: 8px 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.2s;
+    }
+
+    .user-dropdown:hover .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .dropdown-header {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dropdown-header strong {
+        display: block;
+    }
+
+    .dropdown-header span {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .dropdown-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        color: var(--text-secondary);
+        font-size: 14px;
+        transition: background 0.2s;
+    }
+
+    .dropdown-menu a:hover {
+        background: var(--bg-light);
+    }
+
+    .dropdown-menu hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 8px 0;
+    }
+
+    .text-danger {
+        color: var(--danger) !important;
+    }
+
+    .mobile-menu-btn {
+        display: none;
+        width: 44px;
+        height: 44px;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text-primary);
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        left: -300px;
+        width: 300px;
+        height: 100vh;
+        background: var(--bg-card);
+        z-index: 2000;
+        transition: left 0.3s ease;
+        overflow-y: auto;
+    }
+
+    .mobile-menu.open {
+        left: 0;
+    }
+
+    .mobile-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1999;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s;
+    }
+
+    .mobile-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-menu-header .logo-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .mobile-menu-header .logo-text span {
+        color: var(--primary);
+    }
+
+    .close-btn {
+        width: 40px;
+        height: 40px;
+        background: var(--bg-dark);
+        border: none;
+        border-radius: var(--radius);
+        color: var(--text-primary);
+        cursor: pointer;
+    }
+
+    .mobile-menu-body {
+        padding: 20px;
+    }
+
+    .mobile-search {
+        display: flex;
+        background: var(--bg-dark);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+
+    .mobile-search input {
+        flex: 1;
+        padding: 12px;
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+    }
+
+    .mobile-search button {
+        padding: 12px 16px;
+        background: var(--primary);
+        border: none;
+        color: white;
+    }
+
+    .mobile-nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-primary);
+    }
+
+    .mobile-categories {
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
+
+    .mobile-categories h4 {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+    }
+
+    .mobile-categories a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+        color: var(--text-primary);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .mobile-auth {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+
+    .btn-sm {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+
+    @media (max-width: 1200px) {
+        .nav-link span {
+            display: none;
+        }
+
+        .nav-link {
+            padding: 10px 12px;
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .header-nav {
+            display: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .search-box {
+            display: none;
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+</style>
+
+<script>
+    // Mobile menu
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('open');
+        document.getElementById('mobile-overlay').classList.add('show');
+    });
+
+    document.getElementById('close-menu')?.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+        document.getElementById('mobile-overlay').classList.remove('show');
+    });
+
+    document.getElementById('mobile-overlay')?.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.remove('open');
+        document.getElementById('mobile-overlay').classList.remove('show');
+    });
+
+    // Search autocomplete
+    const searchInput = document.getElementById('search-input');
+    const searchResults = document.getElementById('search-results');
+
+    let searchTimeout;
+    searchInput?.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        const query = e.target.value.trim();
+
+        if (query.length < 2) {
+            searchResults.classList.remove('show');
+            return;
+        }
+
+        searchTimeout = setTimeout(async () => {
+            const response = await fetch(`{% url 'app:search_autocomplete' %}?q=${encodeURIComponent(query)}`);
+            const data = await response.json();
+
+            if (data.results.length > 0) {
+                searchResults.innerHTML = data.results.map(item => `
+                    <a href="/product/${item.slug}/" class="search-result-item">
+                        <span>${item.name}</span>
+                        <span class="price">${item.price.toLocaleString()} so'm</span>
+                    </a>
+                `).join('');
+                searchResults.classList.add('show');
+            } else {
+                searchResults.classList.remove('show');
+            }
+        }, 300);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-box')) {
+            searchResults?.classList.remove('show');
+        }
+    });
+</script>
